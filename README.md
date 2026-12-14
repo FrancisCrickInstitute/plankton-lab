@@ -58,12 +58,15 @@ of the pages in `activities/` and add it to `data/activities.js`.
 
 ## Images and licences
 
-* The plankton **drawings** are original to this project.
+* The plankton **drawings** are original to this project (CC BY 4.0).
 * **Photos** are collected with `scripts/fetch_images.py` from public domain and
   Creative Commons sources (NOAA, Wikimedia Commons, USGS). Each one's author
   and licence go into `images/CREDITS.md`. See [images/README.md](images/README.md).
 
 ## Licence
 
-Not chosen yet. The Crick outreach repo uses GPL-3.0. Pick a licence before
-making this repo public.
+* **Code** (HTML, CSS, JavaScript, `scripts/`, `tools/`): [MIT](LICENSE).
+* **Teaching content** (plankton drawings, activity text, facts and teacher
+  notes, `docs/`): [CC BY 4.0](LICENSE-CONTENT.md). Reuse and adapt freely, with credit.
+* **Photos from other sources** in `images/` keep their own licences: see
+  [images/CREDITS.md](images/CREDITS.md).
