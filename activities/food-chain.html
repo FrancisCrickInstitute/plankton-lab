@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a food chain</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+    .slot { width: 150px; min-height: 190px; border: 4px dashed var(--sea); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fff; cursor: pointer; padding: 6px; }
+    .slot .card { box-shadow: none; width: 130px; }
+    .slot.ok { border-style: solid; border-color: var(--good); }
+    .slot.bad { border-style: solid; border-color: var(--coral); }
+    .role { font-size: 14px; color: var(--navy); font-weight: 800; min-height: 1.2em; }
+    .arrow { font-size: 40px; color: var(--sea); }
+    .sun svg { width: 110px; height: 110px; }
+    #pool { justify-content: center; }
+    #pool .card { cursor: pointer; }
+  </style>
+</head>
+<body data-root="../" data-activity="food-chain">
+<main>
+  <div class="panel">
+    <h2>What eats what in the sea?</h2>
+    <p>Put the living things in order. The arrow means <b>"is eaten by"</b>. Tap a card, then tap an empty space.</p>
+    <div class="chain" id="chain"></div>
+    <div class="cards" id="pool"></div>
+    <div class="row" style="margin-top:16px;justify-content:center"><button class="btn" id="check">Check my food chain</button><button class="btn secondary" id="again">Start again</button></div>
+    <div id="msg"></div>
+  </div>
+  <div class="panel"><details class="teacher"><summary>For teachers</summary>
+    <p>Food chains, producers, predators and prey (Y2 and Y4). Diatom → copepod → herring → puffin or seal. Both puffins and seals eat herring, so either top predator is accepted. The plastic fibre is a distractor – a chance to talk about animals eating plastic by mistake.</p>
+  </details></div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const ANSWER = [["diatomCentric"], ["copepod"], ["fish"], ["puffin", "seal"]];
+  const ROLES = ["Producer – makes food from sunlight", "Eats the diatom", "Predator", "Top predator"];
+  const CARDS = ["diatomCentric", "copepod", "fish", "puffin", "seal", "plasticFibre"];
+  let sel = null, slots;
+  function start() {
+    sel = null; slots = [null, null, null, null];
+    const chain = U.$("#chain");
+    chain.innerHTML = `<div class="sun" style="text-align:center">${PlanktonArt.icon("sun")}<div class="role">Sunlight</div></div><span class="arrow">&#10140;</span>` +
+      slots.map((_, i) => `<div class="slot" data-i="${i}"></div>${i < 3 ? '<span class="arrow">&#10140;</span>' : ""}`).join("");
+    U.$$(".slot").forEach((s) => s.onclick = () => put(+s.dataset.i));
+    const pool = U.$("#pool"); pool.innerHTML = "";
+    U.shuffle(CARDS).forEach((t) => {
+      const c = Card(t, { label: t === "diatomCentric" ? "Diatom" : U.name(t) });
+      c.onclick = (e) => { e.stopPropagation(); if (c.parentElement.classList.contains("slot")) { // pick back out of the chain
+          slots[+c.parentElement.dataset.i] = null; c.parentElement.innerHTML = ""; U.$("#pool").appendChild(c); }
+        U.$$(".card").forEach((x) => x.classList.remove("selected")); c.classList.add("selected"); sel = c; };
+      pool.appendChild(c);
+    });
+    U.$("#msg").innerHTML = "";
+  }
+  function put(i) {
+    if (!sel) return;
+    const slot = U.$(`.slot[data-i="${i}"]`);
+    if (slots[i]) U.$("#pool").appendChild(slot.querySelector(".card"));
+    slot.innerHTML = ""; slot.className = "slot";
+    sel.classList.remove("selected");
+    slot.appendChild(sel); slot.insertAdjacentHTML("beforeend", `<div class="role"></div>`);
+    slots[i] = sel.dataset.type; sel = null;
+  }
+  U.$("#check").onclick = () => {
+    let right = 0;
+    U.$$(".slot").forEach((s, i) => {
+      const ok = slots[i] && ANSWER[i].includes(slots[i]);
+      s.classList.toggle("ok", !!ok); s.classList.toggle("bad", !!slots[i] && !ok);
+      const role = s.querySelector(".role"); if (role) role.textContent = ok ? ROLES[i] : "";
+      if (ok) right++;
+    });
+    const plastic = slots.includes("plasticFibre");
+    U.say("#msg", right === 4 ? "That's a real sea food chain! &#127881; Without tiny diatoms, none of the bigger animals would have food." :
+      `${right} of 4 in the right place.${plastic ? " <b>Plastic isn't food</b> – but sometimes animals eat it by mistake." : ""} Start with the one that makes its own food.`, right === 4 ? "good" : "try");
+  };
+  U.$("#again").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

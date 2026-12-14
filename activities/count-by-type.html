@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Count by type</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-activity="count-by-type">
+<main>
+  <div class="row" style="margin-bottom:14px">
+    <div class="seg" id="level"><button data-v="1" class="on">3 kinds</button><button data-v="2">5 kinds</button></div>
+    <div class="seg" id="chartType"><button data-v="picto" class="on">Pictogram</button><button data-v="bars">Bar chart</button></div>
+    <span class="spacer"></span><button class="btn secondary" id="new">New sample</button>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="stage"><svg id="s"></svg></div>
+      <div class="panel" style="margin-top:16px"><h2>Our tally</h2><div id="chart"></div></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Key</h2>
+        <p class="hint">Choose a colour from the key, then tap each plankton of that kind.</p>
+        <div class="pens" id="pens"></div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="check">Check my counts</button></div>
+        <div id="msg"></div>
+      </div>
+      <div class="panel"><details class="teacher"><summary>For teachers</summary>
+        <p>Identifying and grouping using a key; recording in a tally, pictogram or bar chart (KS1/lower KS2 working scientifically; Y2 statistics). Ask: which kind is the commonest? How many more copepods than diatoms?</p>
+      </details></div>
+    </div>
+  </div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const COLORS = ["var(--pen1)", "var(--pen2)", "var(--pen3)", "var(--pen4)", "var(--pen5)"];
+  const HEX = ["#0072b2", "#e69f00", "#009e73", "#cc79a7", "#d55e00"];
+  const SETS = {
+    1: ["copepod", "diatomCentric", "crabLarva"],
+    2: ["copepod", "diatomCentric", "dinoflagellate", "fishLarva", "radiolarian"]
+  };
+  let level = "1", chartType = "picto", tagger, scene, pens;
+  const svgHolder = U.$(".stage");
+
+  function start() {
+    const types = SETS[level];
+    const rng = U.rng(U.newSeed());
+    const mix = types.map((t) => ({ type: t, count: level === "1" ? 2 + Math.floor(rng() * 6) : 3 + Math.floor(rng() * 10) }));
+    scene = Scene.generate(mix, { width: 1200, height: 800, size: level === "1" ? 95 : 75, tries: 80 });
+    svgHolder.innerHTML = `<svg id="s"></svg>`; // fresh svg = fresh click handler
+    const svg = U.$("#s");
+    Scene.render(svg, scene);
+    pens = types.map((t, i) => ({ id: t, label: U.name(t), color: HEX[i], match: (it) => it.type === t }));
+    tagger = new Tagger(svg, scene, pens, { onChange: update });
+    const box = U.$("#pens");
+    box.innerHTML = "";
+    pens.forEach((p, i) => {
+      const b = U.el("button", { class: "pen" + (i === 0 ? " on" : ""), style: `--pen-color:${p.color}` },
+        `<span class="swatch" style="background:${p.color}"></span>${PlanktonArt.icon(p.id, { cls: "pen-icon", root: "../" })}<span>${p.label}</span><span class="count" data-n="${p.id}">0</span>`);
+      b.onclick = () => { U.$$(".pen").forEach((x) => x.classList.toggle("on", x === b)); tagger.setPen(p.id); };
+      box.appendChild(b);
+    });
+    U.$("#msg").innerHTML = "";
+    update(tagger.counts());
+  }
+
+  function update(counts, truth) {
+    pens.forEach((p) => (U.$(`[data-n="${p.id}"]`).textContent = counts[p.id]));
+    Charts.bars(U.$("#chart"), pens.map((p) => ({ label: p.label, value: counts[p.id], color: p.color, icon: p.id, compare: truth ? truth[p.id] : undefined })), { pictogram: chartType === "picto" && !truth });
+  }
+
+  U.$("#check").onclick = () => {
+    const res = tagger.check();
+    const truth = tagger.truth();
+    update(tagger.counts(), truth);
+    const allRight = pens.every((p) => res[p.id].correct === truth[p.id] && res[p.id].wrong === 0);
+    U.say("#msg", allRight ? "Every one right – brilliant spotting! &#127881;" :
+      pens.map((p) => `${p.label}: you found <b>${res[p.id].correct}</b> of ${truth[p.id]}${res[p.id].wrong ? ` (${res[p.id].wrong} mixed up)` : ""}`).join("<br>") +
+      `<br><span class="hint">Dashed circles show ones you missed. ✗ shows a mix-up.</span>`, allRight ? "good" : "try");
+  };
+  const seg = (id, fn) => U.$$(`#${id} button`).forEach((b) => b.onclick = () => { U.$$(`#${id} button`).forEach((x) => x.classList.toggle("on", x === b)); fn(b.dataset.v); });
+  seg("level", (v) => { level = v; start(); });
+  seg("chartType", (v) => { chartType = v; update(tagger.counts()); });
+  U.$("#new").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

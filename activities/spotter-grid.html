@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plankton spotter</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-activity="spotter-grid">
+<main>
+  <div class="row" style="margin-bottom:14px">
+    <div class="seg" id="size"><button data-v="4x3" class="on">12 squares</button><button data-v="6x4">24 squares</button></div>
+    <div class="seg" id="tricks"><button data-v="no">Plankton only</button><button data-v="yes" class="on">Add sand &amp; bubbles</button></div>
+    <span class="spacer"></span><button class="btn secondary" id="new">New sample</button>
+  </div>
+  <div class="layout">
+    <div class="stage"><svg id="s"></svg></div>
+    <div>
+      <div class="panel">
+        <h2>Which squares have plankton?</h2>
+        <p>Tap every square that has a plankton in it. Tap again to change your mind.</p>
+        <p class="hint">Sand, bubbles and fluffy marine snow are <b>not</b> plankton.</p>
+        <div class="counter row"><span class="big-number" id="n">0</span><span>squares picked</span></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="check">Check</button></div>
+        <div id="msg"></div>
+        <div id="legend" class="hint hidden" style="margin-top:10px">
+          <span style="background:rgba(31,157,85,.35);padding:0 6px;border-radius:4px">green</span> right &nbsp;
+          <span style="background:rgba(255,201,74,.6);padding:0 6px;border-radius:4px">yellow</span> missed &nbsp;
+          <span style="background:rgba(232,96,76,.4);padding:0 6px;border-radius:4px">red</span> no plankton there &nbsp;
+          <span style="background:rgba(150,150,150,.3);padding:0 6px;border-radius:4px">grey</span> tricky – either answer is OK
+        </div>
+      </div>
+      <div class="panel"><details class="teacher"><summary>For teachers</summary>
+        <p>Observing closely and identifying (KS1 working scientifically). Grey "tricky" squares have plankton cut by the edge – a great discussion point: <i>should it count?</i> Scientists agree a rule before they start.</p>
+      </details></div>
+    </div>
+  </div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const svg = U.$("#s");
+  let cols = 4, rows = 3, tricks = true, scene, chosen, checked;
+  const isPlankton = (it) => PLANKTON_LISTS.plankton.includes(it.type);
+
+  function start() {
+    const rng = U.rng(U.newSeed());
+    const n = cols * rows;
+    const pool = ["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "crabLarva", "fishLarva", "jellyfish", "radiolarian", "starfishLarva"];
+    const mix = [];
+    const nPlank = Math.round(n * (0.45 + rng() * 0.2));
+    for (let i = 0; i < nPlank; i++) mix.push({ type: U.pick(pool, rng), count: 1 });
+    if (tricks) ["sandGrain", "bubble", "detritus"].forEach((t) => mix.push({ type: t, count: Math.round(n / 8) + 1 }));
+    scene = Scene.generate(mix, { width: 1200, height: 800, size: cols === 4 ? 95 : 70, tries: 80 });
+    Scene.render(svg, scene);
+    Scene.grid(svg, scene, cols, rows);
+    chosen = new Set(); checked = false;
+    U.$("#msg").innerHTML = ""; U.$("#legend").classList.add("hidden"); U.$("#n").textContent = 0;
+    U.$$(".cell", svg).forEach((c) => {
+      c.style.cursor = "pointer";
+      c.addEventListener("click", () => {
+        if (checked) return;
+        const k = c.dataset.c + "," + c.dataset.r;
+        chosen.has(k) ? chosen.delete(k) : chosen.add(k);
+        c.classList.toggle("yes", chosen.has(k));
+        U.$("#n").textContent = chosen.size;
+      });
+    });
+  }
+
+  function answerFor(c, r) {
+    const w = scene.width / cols, h = scene.height / rows;
+    let yes = false, tricky = false;
+    scene.items.filter(isPlankton).forEach((it) => {
+      const [cc, rr] = Scene.cellOf(scene, cols, rows, it);
+      if (cc === c && rr === r) yes = true;
+      else {
+        const m = it.r * 0.55; // pokes into this square?
+        if (it.x + m > c * w && it.x - m < (c + 1) * w && it.y + m > r * h && it.y - m < (r + 1) * h) tricky = true;
+      }
+    });
+    return yes ? "yes" : tricky ? "tricky" : "no";
+  }
+
+  U.$("#check").onclick = () => {
+    checked = true;
+    let right = 0, missed = 0, wrong = 0;
+    U.$$(".cell", svg).forEach((cell) => {
+      const c = +cell.dataset.c, r = +cell.dataset.r, picked = chosen.has(c + "," + r);
+      const a = answerFor(c, r);
+      cell.classList.remove("yes");
+      if (a === "tricky") { cell.classList.add("tricky"); right++; }
+      else if (a === "yes" && picked) { cell.classList.add("ok"); right++; }
+      else if (a === "yes") { cell.classList.add("miss"); missed++; }
+      else if (picked) { cell.classList.add("bad"); wrong++; }
+      else right++;
+    });
+    U.$("#legend").classList.remove("hidden");
+    const total = cols * rows;
+    U.say("#msg", missed + wrong === 0 ? `Perfect – all ${total} squares right! &#127881;` :
+      `You got <b>${right} of ${total}</b> right.${missed ? ` You missed ${missed}.` : ""}${wrong ? ` ${wrong} had no plankton.` : ""}<br><button class="btn secondary" style="margin-top:8px" onclick="location.reload()">Try again</button>`,
+      missed + wrong === 0 ? "good" : "try");
+  };
+
+  U.$$("#size button").forEach((b) => b.onclick = () => { U.$$("#size button").forEach((x) => x.classList.toggle("on", x === b)); [cols, rows] = b.dataset.v.split("x").map(Number); start(); });
+  U.$$("#tricks button").forEach((b) => b.onclick = () => { U.$$("#tricks button").forEach((x) => x.classList.toggle("on", x === b)); tricks = b.dataset.v === "yes"; start(); });
+  U.$("#new").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

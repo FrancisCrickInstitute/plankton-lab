@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winter or spring?</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-activity="then-and-now">
+<main>
+  <div class="row" style="margin-bottom:14px">
+    <span>Sample from:</span>
+    <div class="seg" id="month"></div>
+    <span class="spacer"></span><button class="btn secondary" id="new">New samples</button>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="stage" id="stages"></div>
+      <div class="panel" style="margin-top:16px"><h2>What changes through the year?</h2><div id="chart"></div>
+        <div class="fact" id="questions" style="margin-top:14px"></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2 id="title"></h2>
+        <p class="hint">Sort the plankton: tap a pen, then tap each one in the sample.</p>
+        <div class="pens" id="pens"></div>
+        <div class="row" style="margin-top:14px"><button class="btn" id="check">Check this month</button></div>
+        <div id="msg"></div>
+      </div>
+      <div class="panel"><details class="teacher"><summary>For teachers</summary>
+        <p>Comparing samples and drawing conclusions from data (KS2 working scientifically). In spring, more sunlight lets plant-like plankton multiply (the "spring bloom"); a few weeks later animal-like plankton increase because there is more food. Ask: is one sample from each month enough to be sure?</p>
+      </details></div>
+    </div>
+  </div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const MONTHS = [
+    { id: "jan", label: "January", phyto: [4, 7], zoo: [3, 6], note: "Cold, dark winter" },
+    { id: "apr", label: "April", phyto: [24, 32], zoo: [5, 8], note: "Spring – days getting longer" },
+    { id: "jul", label: "July", phyto: [8, 12], zoo: [18, 24], note: "Summer" }
+  ];
+  const PENS = [
+    { id: "phyto", label: "Plant-like", color: "#009e73", icon: "diatomCentric", match: (it) => PLANKTON_TYPES[it.type].group === "phyto" },
+    { id: "zoo", label: "Animal-like", color: "#cc79a7", icon: "copepod", match: (it) => PLANKTON_TYPES[it.type].group === "zoo" }
+  ];
+  let state = {}, current = "jan";
+
+  function start() {
+    const stages = U.$("#stages");
+    stages.innerHTML = "";
+    MONTHS.forEach((m) => {
+      const rng = U.rng(U.newSeed());
+      const n = (r) => Math.round(r[0] + rng() * (r[1] - r[0]));
+      const np = n(m.phyto), nz = n(m.zoo);
+      const mix = [];
+      for (let i = 0; i < np; i++) mix.push({ type: U.pick(PLANKTON_LISTS.phyto.slice(0, 4), rng), count: 1 });
+      for (let i = 0; i < nz; i++) mix.push({ type: U.pick(["copepod", "copepod", "nauplius", "crabLarva", "fishLarva", "starfishLarva"], rng), count: 1 });
+      const scene = Scene.generate(mix, { width: 1200, height: 800, size: 72, tries: 80 });
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      stages.appendChild(svg);
+      Scene.render(svg, scene);
+      const tagger = new Tagger(svg, scene, PENS, { onChange: draw });
+      state[m.id] = { scene, svg, tagger, checked: false };
+    });
+    const seg = U.$("#month");
+    seg.innerHTML = MONTHS.map((m) => `<button data-v="${m.id}">${m.label}</button>`).join("");
+    U.$$("#month button").forEach((b) => b.onclick = () => show(b.dataset.v));
+    const pens = U.$("#pens");
+    pens.innerHTML = "";
+    PENS.forEach((p, i) => {
+      const b = U.el("button", { class: "pen" + (i ? "" : " on"), style: `--pen-color:${p.color}` },
+        `<span class="swatch" style="background:${p.color}"></span>${PlanktonArt.icon(p.icon, { cls: "pen-icon", root: "../" })}<span>${p.label}</span><span class="count" data-n="${p.id}">0</span>`);
+      b.onclick = () => { U.$$(".pen").forEach((x) => x.classList.toggle("on", x === b)); Object.values(state).forEach((s) => s.tagger.setPen(p.id)); };
+      pens.appendChild(b);
+    });
+    show("jan");
+  }
+
+  function show(id) {
+    current = id;
+    const m = MONTHS.find((x) => x.id === id);
+    U.$$("#month button").forEach((b) => b.classList.toggle("on", b.dataset.v === id));
+    Object.entries(state).forEach(([k, s]) => s.svg.style.display = k === id ? "block" : "none");
+    U.$("#title").textContent = `${m.label} sample (${m.note})`;
+    U.$("#msg").innerHTML = "";
+    draw();
+  }
+
+  function draw() {
+    const c = state[current].tagger.counts();
+    PENS.forEach((p) => (U.$(`[data-n="${p.id}"]`).textContent = c[p.id]));
+    Charts.grouped(U.$("#chart"), MONTHS.map((m) => {
+      const cc = state[m.id].tagger.counts();
+      const touched = state[m.id].tagger.marks.size > 0;
+      return { label: m.label, values: touched ? cc : {} };
+    }), PENS);
+    const done = MONTHS.filter((m) => state[m.id].tagger.marks.size > 0).length;
+    U.$("#questions").innerHTML = done < 3 ? `<b>Count all three months</b> to fill in the chart (${done} of 3 done).` :
+      `<b>Think about it:</b><br>• Which month had the most plant-like plankton? Why might that be?<br>• Animal-like plankton eat plant-like plankton. Why do you think they were highest in July?<br>• We only looked at one drop from each month. How could we be more sure?`;
+  }
+
+  U.$("#check").onclick = () => {
+    const s = state[current];
+    const res = s.tagger.check(), truth = s.tagger.truth();
+    const ok = PENS.every((p) => res[p.id].correct === truth[p.id] && !res[p.id].wrong);
+    U.say("#msg", ok ? "All sorted correctly! &#127881;" : PENS.map((p) => `${p.label}: <b>${res[p.id].correct}</b> of ${truth[p.id]}`).join("<br>") + `<br><span class="hint">Dashed circles = missed, ✗ = in the wrong group.</span>`, ok ? "good" : "try");
+  };
+  U.$("#new").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

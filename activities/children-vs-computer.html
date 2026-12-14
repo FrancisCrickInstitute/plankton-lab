@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Children vs computer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .item { background: #fff; border-radius: 14px; box-shadow: var(--shadow); padding: 10px; text-align: center; border: 3px solid transparent; }
+    .item svg, .item img { width: 120px; height: 120px; }
+    .item .choice { display: flex; gap: 6px; justify-content: center; }
+    .item .choice button { border: 0; border-radius: 999px; padding: 6px 10px; background: var(--foam); cursor: pointer; font-weight: 800; font-size: 14px; }
+    .item .choice button.on { background: var(--navy); color: #fff; }
+    .verdict { font-size: 14px; margin-top: 8px; text-align: left; display: grid; gap: 2px; }
+    .score { display: flex; gap: 30px; justify-content: center; text-align: center; }
+  </style>
+</head>
+<body data-root="../" data-activity="children-vs-computer">
+<main>
+  <div class="panel">
+    <h2>Is it plankton?</h2>
+    <p>Scientists teach computers to sort plankton pictures. Let's see who does better – <b>you</b> or the <b>computer</b>! Label every picture, then press the button.</p>
+    <div class="grid" id="grid"></div>
+    <div class="row" style="margin-top:16px"><button class="btn big" id="reveal" disabled>See what the computer said</button><span class="hint" id="left"></span></div>
+    <div id="result"></div>
+  </div>
+  <div class="panel"><details class="teacher"><summary>For teachers</summary>
+    <p>The computer's answers are <b>pre-set</b> to show mistakes that real plankton-sorting software makes (bubbles, fibres and very see-through animals). Discussion: why was the computer fooled? How could we help it learn? (Show it many more labelled examples – which is exactly what volunteers did on Zooniverse.)</p>
+  </details></div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  // computer's (pre-set) answers: [says plankton?, confidence %, comment]
+  const COMPUTER = {
+    copepod: [true, 98], diatomChain: [true, 93], crabLarva: [true, 95], coccolithophore: [true, 81], radiolarian: [true, 90], fishLarva: [true, 96],
+    sandGrain: [false, 92], plasticFragment: [false, 88],
+    bubble: [true, 71, "It saw a round shape with a clear outline – just like many plankton."],
+    plasticFibre: [true, 64, "It thought the long thin fibre was an arrow worm."],
+    starfishLarva: [false, 58, "It's so see-through the computer could hardly find its edges."],
+    detritus: [true, 55, "Fluffy marine snow has bits of dead plankton in it, which confused the computer."]
+  };
+  const items = U.shuffle(Object.keys(COMPUTER));
+  const answers = {};
+  const truth = (t) => PLANKTON_TYPES[t].group !== "none";
+  function build() {
+    const grid = U.$("#grid");
+    items.forEach((t) => {
+      const d = U.el("div", { class: "item", "data-type": t });
+      d.innerHTML = PlanktonArt.icon(t, { root: "../", variant: 1 }) + `<div class="choice"><button data-v="1">Plankton</button><button data-v="0">Not plankton</button></div><div class="verdict"></div>`;
+      U.$$("button", d).forEach((b) => b.onclick = () => {
+        answers[t] = b.dataset.v === "1";
+        U.$$("button", d).forEach((x) => x.classList.toggle("on", x === b));
+        const n = items.length - Object.keys(answers).length;
+        U.$("#left").textContent = n ? `${n} still to label` : "";
+        U.$("#reveal").disabled = n > 0;
+      });
+      grid.appendChild(d);
+    });
+    U.$("#left").textContent = `${items.length} still to label`;
+  }
+  U.$("#reveal").onclick = () => {
+    let kids = 0, comp = 0;
+    const notes = [];
+    items.forEach((t) => {
+      const d = U.$(`.item[data-type="${t}"]`), real = truth(t), [says, conf, why] = COMPUTER[t];
+      const kOk = answers[t] === real, cOk = says === real;
+      kids += kOk; comp += cOk;
+      d.style.borderColor = kOk ? "var(--good)" : "var(--coral)";
+      U.$(".verdict", d).innerHTML = `<div><b>Really:</b> ${U.name(t)} (${real ? "plankton" : "not plankton"})</div><div>You: ${kOk ? "✓" : "✗"}</div><div>Computer: ${says ? "plankton" : "not plankton"} <small>(${conf}% sure)</small> ${cOk ? "✓" : "✗"}</div>`;
+      if (!cOk) notes.push(`<li><b>${U.name(t)}:</b> ${why}</li>`);
+      U.$$("button", d).forEach((b) => (b.disabled = true));
+    });
+    U.$("#result").innerHTML = `<div class="panel" style="margin-top:16px;background:var(--sand)"><div class="score">
+      <div><div class="big-number">${kids}/${items.length}</div>You</div><div><div class="big-number">${comp}/${items.length}</div>Computer</div></div>
+      <h3 style="margin-top:14px">Where the computer got confused</h3><ul>${notes.join("")}</ul>
+      <p><b>Talk about it:</b> How could we help the computer get better? What would you show it?</p></div>`;
+    U.$("#reveal").disabled = true;
+  };
+  build();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Odd one out</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #set { justify-content: center; gap: 22px; margin: 18px 0; }
+    #set .card { width: 200px; cursor: pointer; } #set .card svg, #set .card img { width: 170px; height: 170px; }
+  </style>
+</head>
+<body data-root="../" data-activity="odd-one-out">
+<main style="max-width:1000px">
+  <div class="panel" style="text-align:center">
+    <h2>Which one is the odd one out?</h2>
+    <p class="hint">Tap the one that doesn't belong. Be ready to say <b>why</b>!</p>
+    <div class="cards" id="set"></div>
+    <div id="msg" style="text-align:left"></div>
+    <div class="row" style="justify-content:center;margin-top:14px"><span class="hint" id="progress"></span><button class="btn" id="next">Next set</button></div>
+  </div>
+  <div class="panel"><details class="teacher"><summary>For teachers</summary>
+    <p>Comparing and grouping by observable features, and giving reasons (KS1–KS2). There is a "scientists' answer" for each set, but accept any answer a child can justify – that's the real skill.</p>
+  </details></div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const SETS = [
+    { items: ["copepod", "crabLarva", "fishLarva", "diatomCentric"], odd: "diatomCentric", why: "It's <b>plant-like</b> – it makes its own food from sunlight. The others are animals that eat other things." },
+    { items: ["diatomCentric", "diatomPennate", "diatomChain", "plasticFragment"], odd: "plasticFragment", why: "It's <b>not alive</b>! It's a bit of plastic. The others are all diatoms." },
+    { items: ["crabLarva", "fishLarva", "starfishLarva", "copepod"], odd: "copepod", why: "The copepod stays in the plankton <b>all its life</b>. The others are <b>babies</b> that will grow up into a crab, a fish and a starfish." },
+    { items: ["jellyfish", "arrowWorm", "copepod", "sandGrain"], odd: "sandGrain", why: "Sand is <b>not alive</b> – it's broken-up rock and shell." },
+    { items: ["copepod", "nauplius", "crabLarva", "jellyfish"], odd: "jellyfish", why: "The jellyfish has <b>no legs</b>. The others all have legs with joints, like tiny crabs." },
+    { items: ["bubble", "sandGrain", "plasticFibre", "nauplius"], odd: "nauplius", why: "The nauplius (a baby copepod) is the only one that's <b>alive</b>." },
+    { items: ["dinoflagellate", "diatomChain", "coccolithophore", "starfishLarva"], odd: "starfishLarva", why: "The starfish larva is an <b>animal</b>. The others are plant-like plankton." },
+    { items: ["radiolarian", "foraminifera", "diatomCentric", "copepod"], odd: "copepod", why: "The copepod is made of <b>lots of cells</b>, with legs and an eye. The others are each just <b>one cell</b> inside a hard shell." }
+  ];
+  const order = U.shuffle(SETS);
+  let i = 0, done = false;
+  function show() {
+    const s = order[i % order.length];
+    done = false;
+    U.$("#progress").textContent = `Set ${(i % order.length) + 1} of ${order.length}`;
+    U.$("#msg").innerHTML = "";
+    const box = U.$("#set"); box.innerHTML = "";
+    U.shuffle(s.items).forEach((t) => {
+      const c = Card(t, { noLabel: true, variant: Math.floor(Math.random() * 4) });
+      c.onclick = () => choose(c, t, s);
+      box.appendChild(c);
+    });
+  }
+  function choose(c, t, s) {
+    if (done) return;
+    U.$$("#set .card").forEach((x) => x.classList.remove("selected", "right"));
+    U.$$("#set .card").forEach((x) => { x.insertAdjacentHTML("beforeend", x.querySelector(".card-label") ? "" : `<div class="card-label">${U.name(x.dataset.type)}</div>`); });
+    if (t === s.odd) {
+      c.classList.add("right"); done = true;
+      U.say("#msg", `Yes! ${s.why}`, "good");
+    } else {
+      c.classList.add("selected");
+      U.say("#msg", `Good thinking – <b>why</b> did you pick the ${U.name(t).toLowerCase()}? If you can explain it, that's a good answer too!<br>Scientists might pick a different one… can you find it? <button class="btn secondary" id="reveal" style="margin-left:8px">Show me</button>`, "try");
+      U.$("#reveal").onclick = () => { U.$(`#set .card[data-type="${s.odd}"]`).classList.add("right"); done = true; U.say("#msg", `Scientists might choose the ${U.name(s.odd).toLowerCase()}. ${s.why}`, "info"); };
+    }
+  }
+  U.$("#next").onclick = () => { i++; show(); };
+  show();
+})();
+</script>
+</body>
+</html>

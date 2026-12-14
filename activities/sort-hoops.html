@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting hoops</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .hoops { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0; }
+    .hoop { border: 6px solid var(--h, var(--sea)); border-radius: 40px; min-height: 280px; padding: 12px; background: #fff; transition: background 0.15s; }
+    .hoop.over { background: var(--sea-light); }
+    .hoop h3 { margin: 0 0 8px; text-align: center; }
+    .hoop h3 input { font: inherit; text-align: center; border: 0; border-bottom: 2px dashed var(--sea-light); width: 90%; background: transparent; color: inherit; }
+    .hoop .cards { justify-content: center; min-height: 160px; }
+    #tray { min-height: 150px; padding: 12px; background: var(--sand); border-radius: var(--radius); }
+    #tray.over { background: #f3e5c7; }
+  </style>
+</head>
+<body data-root="../" data-activity="sort-hoops">
+<main>
+  <div class="row" style="margin-bottom:12px">
+    <span>Sort by:</span>
+    <div class="seg" id="mode">
+      <button data-v="own" class="on">Your own groups</button>
+      <button data-v="phyto">Plant-like or animal-like?</button>
+      <button data-v="stage">Baby or forever plankton?</button>
+      <button data-v="alive">Alive or not?</button>
+    </div>
+  </div>
+  <p id="intro"></p>
+  <div class="hoops">
+    <div class="hoop" data-zone="a" style="--h:var(--pen1)"><h3 id="ha"></h3><div class="cards"></div></div>
+    <div class="hoop" data-zone="b" style="--h:var(--pen2)"><h3 id="hb"></h3><div class="cards"></div></div>
+  </div>
+  <div id="tray" class="cards" data-zone="tray"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="check">Check</button><button class="btn secondary" id="reset">Start again</button></div>
+  <div id="msg"></div>
+  <div class="panel" style="margin-top:16px"><details class="teacher"><summary>For teachers</summary>
+    <p>Grouping living things in different ways (Y4), and classifying by observable characteristics, giving reasons (Y6). Start with "your own groups" – there is no wrong answer, only reasons – then compare with the scientists' groups. Drag a card, or tap a card and then tap a hoop.</p>
+  </details></div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const L = PLANKTON_LISTS;
+  const MODES = {
+    own: { a: "", b: "", intro: "Make up your own two groups! Type a name on each hoop, then sort the plankton. Can a partner guess your rule?",
+      cards: ["copepod", "diatomCentric", "crabLarva", "dinoflagellate", "jellyfish", "radiolarian", "fishLarva", "diatomChain", "starfishLarva", "arrowWorm"] },
+    phyto: { a: "Plant-like (make their own food)", b: "Animal-like (eat other things)", intro: "Plant-like plankton use sunlight to make food. Animal-like plankton have to eat.",
+      cards: ["diatomCentric", "diatomPennate", "diatomChain", "dinoflagellate", "coccolithophore", "copepod", "crabLarva", "jellyfish", "fishLarva", "arrowWorm"],
+      answer: (t) => (PLANKTON_TYPES[t].group === "phyto" ? "a" : "b") },
+    stage: { a: "Babies (will grow up and leave)", b: "Plankton all their lives", intro: "Some plankton are babies of bigger sea animals. Others stay plankton forever.",
+      cards: ["crabLarva", "fishLarva", "starfishLarva", "urchinLarva", "copepod", "jellyfish", "arrowWorm", "radiolarian", "diatomCentric"],
+      answer: (t) => (PLANKTON_TYPES[t].stage === "larva" ? "a" : "b") },
+    alive: { a: "Alive", b: "Not alive", intro: "Scientists have to spot what's alive and what isn't.",
+      cards: ["copepod", "diatomChain", "bubble", "sandGrain", "plasticFibre", "plasticFragment", "radiolarian", "detritus", "crabLarva", "dinoflagellate"],
+      answer: (t) => (PLANKTON_TYPES[t].group === "none" ? "b" : "a") }
+  };
+  let mode = "own", selected = null;
+
+  function start() {
+    const m = MODES[mode];
+    U.$("#intro").textContent = m.intro;
+    U.$("#ha").innerHTML = mode === "own" ? `<input placeholder="Group 1 name…">` : m.a;
+    U.$("#hb").innerHTML = mode === "own" ? `<input placeholder="Group 2 name…">` : m.b;
+    U.$$(".hoop .cards").forEach((c) => (c.innerHTML = ""));
+    const tray = U.$("#tray"); tray.innerHTML = "";
+    U.shuffle(m.cards).forEach((t) => tray.appendChild(makeCard(t)));
+    U.$("#check").classList.toggle("hidden", mode === "own");
+    U.$("#msg").innerHTML = "";
+  }
+
+  function zoneEl(z) { return z === "tray" ? U.$("#tray") : U.$(`.hoop[data-zone="${z}"] .cards`); }
+  function makeCard(t) {
+    const c = Card(t, { cls: "small" });
+    c.addEventListener("pointerdown", (e) => drag(e, c));
+    return c;
+  }
+  function drag(e, c) {
+    e.preventDefault();
+    const start = { x: e.clientX, y: e.clientY }, rect = c.getBoundingClientRect();
+    let moved = false, over = null;
+    const move = (ev) => {
+      const dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved) { moved = true; c.classList.add("dragging"); c.style.position = "fixed"; c.style.left = rect.left + "px"; c.style.top = rect.top + "px"; c.style.pointerEvents = "none"; }
+      c.style.transform = `translate(${dx}px,${dy}px) rotate(3deg)`;
+      const under = document.elementFromPoint(ev.clientX, ev.clientY);
+      const z = under && under.closest("[data-zone]");
+      if (over && over !== z) over.classList.remove("over");
+      over = z; if (z) z.classList.add("over");
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up);
+      c.classList.remove("dragging"); c.style.cssText = "";
+      if (over) over.classList.remove("over");
+      if (!moved) { // tap to select
+        if (selected === c) { c.classList.remove("selected"); selected = null; }
+        else { if (selected) selected.classList.remove("selected"); selected = c; c.classList.add("selected"); }
+        return;
+      }
+      if (over) place(c, over.dataset.zone);
+    };
+    window.addEventListener("pointermove", move); window.addEventListener("pointerup", up);
+  }
+  function place(c, z) { c.classList.remove("right", "wrong", "selected"); zoneEl(z).appendChild(c); selected = null; }
+  U.$$("[data-zone]").forEach((z) => z.addEventListener("click", (e) => {
+    if (selected && !e.target.closest(".card")) place(selected, z.dataset.zone);
+  }));
+
+  U.$("#check").onclick = () => {
+    const m = MODES[mode];
+    let right = 0, wrong = 0;
+    ["a", "b"].forEach((z) => U.$$(".card", zoneEl(z)).forEach((c) => {
+      const ok = m.answer(c.dataset.type) === z;
+      c.classList.toggle("right", ok); c.classList.toggle("wrong", !ok);
+      ok ? right++ : wrong++;
+    }));
+    const left = U.$$("#tray .card").length;
+    U.say("#msg", wrong === 0 && left === 0 ? "All sorted correctly! &#127881;" :
+      `${right} right${wrong ? `, ${wrong} in the wrong hoop (red)` : ""}${left ? `, ${left} still to sort` : ""}.`, wrong === 0 && left === 0 ? "good" : "try");
+  };
+  U.$("#reset").onclick = start;
+  U.$$("#mode button").forEach((b) => b.onclick = () => { U.$$("#mode button").forEach((x) => x.classList.toggle("on", x === b)); mode = b.dataset.v; start(); });
+  start();
+})();
+</script>
+</body>
+</html>

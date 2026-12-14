@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mark up a photo</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #wrap { position: relative; background: #222; border-radius: var(--radius); overflow: hidden; min-height: 300px; line-height: 0; }
+    #ann { width: 100%; height: auto; display: block; cursor: crosshair; }
+    #ann circle { fill: none; stroke-width: 3; }
+    textarea { width: 100%; height: 180px; font-family: ui-monospace, monospace; font-size: 12px; }
+    label { font-size: 15px; }
+  </style>
+</head>
+<body data-root="../">
+  <header class="topbar"><a class="home" href="../index.html">&#8962; All activities</a><h1>Mark up a photo (for staff)</h1></header>
+  <main>
+    <div class="layout">
+      <div>
+        <div id="wrap"><svg id="ann" viewBox="0 0 800 500"><text x="400" y="250" fill="#aaa" font-size="22" text-anchor="middle">Choose a photo to start →</text></svg></div>
+        <p class="hint">Click each plankton to mark it. Click a mark again to remove it. The photo never leaves your computer.</p>
+      </div>
+      <div>
+        <div class="panel">
+          <h2>1. Photo</h2>
+          <input type="file" id="file" accept="image/*">
+          <p class="hint">The file name is used as the path, e.g. <code>images/scenes/&lt;name&gt;</code> – put the photo there.</p>
+          <h2>2. What are you marking?</h2>
+          <select id="type"></select>
+          <p><label>Circle size <input type="range" id="r" min="5" max="120" value="25"></label></p>
+          <p><b id="count">0</b> marked</p>
+          <h2>3. Copy into data/scenes.js</h2>
+          <textarea id="out" readonly></textarea>
+          <div class="row"><button class="btn" id="copy">Copy</button><button class="btn secondary" id="load">Load from text</button><button class="btn secondary" id="clear">Clear marks</button></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="../data/plankton-types.js"></script>
+  <script src="../data/activities.js"></script>
+  <script src="../js/plankton-art.js"></script>
+  <script src="../js/common.js"></script>
+  <script>
+  (function () {
+    const COLORS = ["#ffd23f", "#06d6a0", "#ef476f", "#118ab2", "#f78c6b", "#c77dff"];
+    const svg = U.$("#ann");
+    let img = null, items = [];
+    const types = ["plankton"].concat(PLANKTON_LISTS.plankton, ["other"]);
+    U.$("#type").innerHTML = types.map((t) => `<option value="${t}">${t === "plankton" ? "Plankton (any kind)" : t === "other" ? "Not plankton (sand, bubble, plastic…)" : U.name(t)}</option>`).join("");
+    const color = (t) => COLORS[types.indexOf(t) % COLORS.length];
+
+    function draw() {
+      if (!img) return;
+      svg.setAttribute("viewBox", `0 0 ${img.w} ${img.h}`);
+      svg.innerHTML = `<image href="${img.url}" width="${img.w}" height="${img.h}"/>` +
+        items.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" stroke="${color(p.type)}"/>`).join("");
+      U.$("#count").textContent = items.length;
+      const entry = { name: img.name.replace(/\.[^.]+$/, ""), image: "images/scenes/" + img.name, width: img.w, height: img.h, items };
+      U.$("#out").value = JSON.stringify(entry).replace(/\{"x"/g, '\n    {"x"').replace(/\]\}$/, "\n  ]},");
+    }
+    U.$("#file").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const url = URL.createObjectURL(f), im = new Image();
+      im.onload = () => { img = { url, w: im.naturalWidth, h: im.naturalHeight, name: f.name }; items = []; draw(); };
+      im.src = url;
+    });
+    svg.addEventListener("click", (e) => {
+      if (!img) return;
+      const p = U.svgPoint(svg, e);
+      const hit = items.findIndex((q) => Math.hypot(q.x - p.x, q.y - p.y) < q.r);
+      if (hit >= 0) items.splice(hit, 1);
+      else items.push({ x: Math.round(p.x), y: Math.round(p.y), r: +U.$("#r").value, type: U.$("#type").value });
+      draw();
+    });
+    U.$("#copy").onclick = () => { U.$("#out").select(); navigator.clipboard?.writeText(U.$("#out").value); };
+    U.$("#clear").onclick = () => { items = []; draw(); };
+    U.$("#load").onclick = () => {
+      const txt = prompt("Paste an entry from data/scenes.js (load the matching photo first):");
+      if (!txt) return;
+      try { const e = JSON.parse(txt.trim().replace(/,\s*$/, "")); items = e.items || []; draw(); } catch (err) { alert("Couldn't read that text: " + err.message); }
+    };
+  })();
+  </script>
+</body>
+</html>

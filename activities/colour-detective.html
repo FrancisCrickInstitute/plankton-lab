@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plankton colour detective</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .layers { position: relative; }
+    .layers svg { display: block; width: 100%; height: auto; }
+    .layers svg + svg { position: absolute; inset: 0; }
+    #fluor { pointer-events: none; }
+    .slider-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+    .slider-row input { flex: 1; accent-color: #2a5bd7; height: 30px; }
+  </style>
+</head>
+<body data-root="../" data-activity="colour-detective">
+<main>
+  <div class="layout">
+    <div>
+      <div class="stage layers" id="layers"><svg id="bright"></svg><svg id="fluor"></svg><svg id="top"></svg></div>
+      <div class="slider-row"><span>&#128161; Normal light</span><input type="range" id="light" min="0" max="100" value="0" aria-label="Blue light"><span>&#128309; Blue light</span></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Shine a blue light</h2>
+        <p>Scientists shine blue light on plankton. Some of them <b style="color:#d62828">glow red</b>!</p>
+        <ol style="padding-left:20px;margin:0 0 10px">
+          <li>Slide the light to blue.</li>
+          <li>Tap every plankton that glows red.</li>
+          <li>Slide back to normal light. What kinds are they?</li>
+        </ol>
+        <div class="row"><div class="big-number" id="n">0</div><span>tapped</span><span class="spacer"></span><button class="btn" id="check">Check</button></div>
+        <div id="msg"></div>
+      </div>
+      <div class="panel"><details class="teacher"><summary>For teachers</summary>
+        <p>Plant-like plankton contain chlorophyll, which glows red under blue light (fluorescence). Scientists' machines use this to spot and count phytoplankton automatically – the same idea as the Crick's "Colour detectives" activity. Links: grouping living things by observable features; light (Y3/Y6).</p>
+      </details></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="btn secondary" id="new">New sample</button></div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  let scene, tagger;
+  const isPhyto = (it) => PLANKTON_TYPES[it.type].group === "phyto";
+  function start() {
+    const rng = U.rng(U.newSeed());
+    const mix = [];
+    for (let i = 0; i < 14 + Math.floor(rng() * 6); i++) mix.push({ type: U.pick(["diatomCentric", "diatomChain", "dinoflagellate", "diatomPennate"], rng), count: 1 });
+    for (let i = 0; i < 14 + Math.floor(rng() * 6); i++) mix.push({ type: U.pick(["copepod", "radiolarian", "crabLarva", "nauplius", "fishLarva", "starfishLarva"], rng), count: 1 });
+    scene = Scene.generate(mix, { width: 1200, height: 800, size: 78, tries: 80 });
+    Scene.render(U.$("#bright"), scene);
+    Scene.render(U.$("#fluor"), scene, { fluor: true });
+    const top = U.$("#top");
+    top.replaceWith(top.cloneNode(false)); // drop old click handlers
+    const fresh = U.$("#top");
+    fresh.setAttribute("viewBox", `0 0 ${scene.width} ${scene.height}`);
+    fresh.classList.add("scene");
+    fresh.innerHTML = `<g class="overlay"></g><g class="marks"></g>`;
+    tagger = new Tagger(fresh, scene, [{ id: "glow", label: "Glows red", color: "#ffd23f", match: isPhyto }], { onChange: (c) => (U.$("#n").textContent = c.glow) });
+    U.$("#n").textContent = 0; U.$("#msg").innerHTML = "";
+    setLight(+U.$("#light").value);
+  }
+  function setLight(v) { U.$("#fluor").style.opacity = v / 100; }
+  U.$("#light").addEventListener("input", (e) => setLight(+e.target.value));
+  U.$("#check").onclick = () => {
+    const r = tagger.check().glow;
+    const ok = !r.missed && !r.wrong;
+    U.say("#msg", (ok ? `Yes – all ${r.truth} glowing plankton found! &#127881;` : `You found <b>${r.correct}</b> of ${r.truth} glowing plankton.${r.wrong ? ` ${r.wrong} of your taps don't glow.` : ""}`) +
+      `<p style="margin-top:8px">The glowing ones are all <b>plant-like plankton</b> (diatoms and dinoflagellates). They glow because they contain <b>chlorophyll</b> – the green stuff plants use to catch sunlight.</p>`, ok ? "good" : "try");
+  };
+  U.$("#new").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

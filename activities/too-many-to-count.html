@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Too many to count!</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .settings { margin-bottom: 14px; }
+    .settings label { font-size: 15px; color: var(--muted); margin-right: 4px; }
+    .counter { display: flex; align-items: baseline; gap: 10px; }
+    .mini-grid { display: grid; gap: 3px; margin: 10px 0; }
+    .mini-grid div { background: var(--foam); border-radius: 6px; text-align: center; font-weight: 800; padding: 4px 0; font-size: 15px; color: var(--muted); }
+    .mini-grid div.counted { background: var(--sun); color: var(--ink); }
+    .mini-grid div.filled { background: var(--sea-light); color: var(--navy); }
+    .work { display: grid; gap: 12px; }
+    .work-line { display: flex; align-items: center; gap: 8px; }
+    .work-line .btn { padding: 6px 12px; font-size: 15px; white-space: nowrap; }
+    .work-line input.answer { width: 96px; font-size: 22px; }
+    .work-line .sum { min-width: 0; }
+    .compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin: 10px 0; }
+    .compare div { background: var(--foam); border-radius: 12px; padding: 10px 4px; }
+    .compare .big-number { font-size: 34px; }
+    .compare .real { background: #ffe8e3; }
+    .exp-row { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; margin: 6px 0; font-size: 15px; }
+    .exp-track { position: relative; height: 26px; background: var(--foam); border-radius: 8px; }
+    .exp-range { position: absolute; top: 6px; height: 14px; background: var(--sea); opacity: 0.35; border-radius: 7px; }
+    .exp-dot { position: absolute; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); opacity: 0.25; margin-left: -4px; }
+    .exp-true { position: absolute; top: -3px; bottom: -3px; width: 4px; background: var(--coral); margin-left: -2px; border-radius: 2px; }
+  </style>
+</head>
+<body data-root="../" data-activity="too-many-to-count">
+<main>
+  <div class="row settings">
+    <label>Level</label>
+    <div class="seg" id="level">
+      <button data-v="easy">Easy (3×3)</button><button data-v="medium" class="on">Medium (5×5)</button><button data-v="hard">Hard (8×8)</button>
+    </div>
+    <label>Sample</label>
+    <div class="seg" id="spread"><button data-v="even" class="on">Spread out</button><button data-v="patchy">Patchy</button></div>
+    <label>Count</label>
+    <div class="seg" id="target"><button data-v="all" class="on">All plankton</button><button data-v="copepod">Just copepods</button></div>
+    <span id="sourceWrap" class="hidden"><label>Picture</label>
+    <div class="seg" id="source"><button data-v="drawn" class="on">Drawn</button><button data-v="photo">Real photo</button></div></span>
+    <span class="spacer"></span>
+    <button class="btn secondary" id="newSample">New sample</button>
+  </div>
+
+  <div class="steps" id="steps">
+    <span data-s="1">1 Guess</span><span data-s="2">2 Pick squares</span><span data-s="3">3 Count</span><span data-s="4">4 Work it out</span><span data-s="5">5 Check</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="stage"><svg id="sample" class="scene"></svg></div>
+      <p class="hint" id="stageHint"></p>
+    </div>
+    <div>
+      <div class="panel" id="panel"></div>
+      <div class="panel">
+        <details class="teacher"><summary>For teachers</summary>
+          <p>Scientists can't count every plankton in a sample, so they count a few small squares and multiply up. This is called <b>sub-sampling</b>.</p>
+          <p>Curriculum links: estimating and counting; multiplication and division; mean (Y6); taking repeat readings and judging how much to trust results (KS2 working scientifically).</p>
+          <p>Good questions: Why pick squares at random? What happens with a patchy sample? Do more squares give a better answer?</p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="resultsPanel" style="margin-top:20px">
+    <div class="row"><h2 style="margin:0">Our results</h2><span class="spacer"></span>
+      <button class="btn secondary" id="experiment">Computer experiment: try 100 times</button>
+      <button class="btn secondary" id="clearResults">Clear</button></div>
+    <div id="results"></div>
+    <div id="expOut"></div>
+  </div>
+</main>
+
+<script src="../data/plankton-types.js"></script>
+<script src="../data/scenes.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const LEVELS = {
+    easy:   { cols: 3, rows: 3, total: [35, 55],   size: 78, types: ["copepod", "diatomCentric", "crabLarva"], extras: 0, squares: 2 },
+    medium: { cols: 5, rows: 5, total: [140, 220], size: 50, types: ["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "fishLarva", "radiolarian"], extras: 12, squares: 3 },
+    hard:   { cols: 8, rows: 8, total: [450, 650], size: 32, types: ["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "diatomPennate", "radiolarian", "nauplius", "arrowWorm"], extras: 40, squares: 5 }
+  };
+  let W = 1200, H = 800;
+  const svg = U.$("#sample"), panel = U.$("#panel");
+  let st = { level: "medium", spread: "even", target: "all", source: "drawn" };
+  let scene, L, seed, picked, marks, current, guess, estimate;
+
+  const isTarget = (it) => st.target === "copepod" ? it.type === "copepod" : (it.type === "plankton" || PLANKTON_LISTS.plankton.includes(it.type));
+  const cellKey = (c, r) => c + "," + r;
+  const cellName = (c, r) => String.fromCharCode(65 + r) + (c + 1);
+  const cellW = () => W / L.cols, cellH = () => H / L.rows;
+  const trueInCell = (c, r) => scene.items.filter((it) => isTarget(it) && Scene.cellOf(scene, L.cols, L.rows, it).join() === [c, r].join()).length;
+  const trueTotal = () => scene.items.filter(isTarget).length;
+
+  function segs() {
+    ["level", "spread", "target", "source"].forEach((id) => {
+      U.$$("#" + id + " button").forEach((b) => b.addEventListener("click", () => {
+        U.$$("#" + id + " button").forEach((x) => x.classList.toggle("on", x === b));
+        st[id] = b.dataset.v;
+        if (id === "target") start(seed); else start();
+      }));
+    });
+  }
+
+  function makeScene() {
+    const rng = U.rng(seed);
+    if (st.source === "photo" && PLANKTON_SCENES.length) return Scene.fromPhoto(PLANKTON_SCENES[Math.floor(rng() * PLANKTON_SCENES.length)]);
+    const total = Math.round(L.total[0] + rng() * (L.total[1] - L.total[0]));
+    const mix = [];
+    // copepods are always the most common animal
+    const weights = L.types.map((t, i) => (t === "copepod" ? 3 : 1 + rng()));
+    const wsum = weights.reduce((a, b) => a + b, 0);
+    L.types.forEach((t, i) => mix.push({ type: t, count: Math.max(1, Math.round((total * weights[i]) / wsum)) }));
+    if (L.extras) ["sandGrain", "bubble", "detritus"].forEach((t) => mix.push({ type: t, count: Math.round(L.extras / 3) }));
+    return Scene.generate(mix, { seed, width: W, height: H, size: L.size, patchy: st.spread === "patchy", spread: 0.09 });
+  }
+
+  function start(keepSeed) {
+    L = LEVELS[st.level];
+    seed = keepSeed || U.newSeed();
+    W = 1200; H = 800;
+    scene = makeScene();
+    W = scene.width; H = scene.height;
+    picked = []; marks = {}; current = -1; guess = null; estimate = null;
+    Scene.render(svg, scene);
+    showStep1();
+  }
+
+  function setStep(n) {
+    U.$$("#steps span").forEach((s) => {
+      const k = +s.dataset.s;
+      s.className = k === n ? "on" : k < n ? "done" : "";
+    });
+  }
+
+  function whole() {
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.querySelector(".marks").innerHTML = "";
+  }
+
+  /* ---------- 1. guess ---------- */
+  function showStep1() {
+    setStep(1); whole();
+    svg.querySelector(".overlay").innerHTML = "";
+    const what = st.target === "copepod" ? "copepods" : "plankton";
+    U.$("#stageHint").textContent = st.target === "copepod" ? "Copepods look like this: " : "";
+    if (st.target === "copepod") U.$("#stageHint").insertAdjacentHTML("beforeend", PlanktonArt.icon("copepod", { cls: "chart-icon" }));
+    panel.innerHTML = `
+      <h2>How many ${what}?</h2>
+      <p>This is a drop of sea water under the microscope. Have a quick look – don't count!</p>
+      <p><b>What's your guess?</b></p>
+      <div class="row"><input class="answer" id="guess" type="number" min="0" inputmode="numeric" placeholder="?">
+      <button class="btn" id="go">That's my guess</button></div>
+      <p class="hint" style="margin-top:10px">${st.target === "all" ? "Sand, bubbles and fluffy marine snow are <b>not</b> plankton." : "Only count the copepods."}</p>`;
+    U.$("#go").onclick = () => { const v = parseInt(U.$("#guess").value, 10); guess = isNaN(v) ? null : v; showStep2(); };
+    U.$("#guess").addEventListener("keydown", (e) => { if (e.key === "Enter") U.$("#go").click(); });
+  }
+
+  /* ---------- 2. pick squares ---------- */
+  function showStep2() {
+    setStep(2); whole();
+    Scene.grid(svg, scene, L.cols, L.rows, { labels: true });
+    const total = L.cols * L.rows;
+    panel.innerHTML = `
+      <h2>Too many to count!</h2>
+      <p>We've cut the sample into <b>${total} squares</b>. Counting them all would take ages, so scientists count just a few.</p>
+      <p>Pick <b>${L.squares} squares</b> by tapping them – or roll the dice to pick at random.</p>
+      <div class="row"><button class="btn secondary" id="dice">&#127922; Roll the dice</button>
+      <button class="btn" id="count" disabled>Start counting</button></div>
+      <div class="feedback info" id="pickMsg">Picked: none yet</div>`;
+    const refresh = () => {
+      U.$$(".overlay .cell", svg).forEach((c) => c.classList.toggle("picked", picked.some((p) => p[0] == c.dataset.c && p[1] == c.dataset.r)));
+      U.$("#pickMsg").innerHTML = "Picked: " + (picked.length ? picked.map((p) => `<b>${cellName(p[0], p[1])}</b>`).join(", ") : "none yet");
+      U.$("#count").disabled = picked.length !== L.squares;
+    };
+    U.$$(".overlay .cell", svg).forEach((c) => {
+      c.style.cursor = "pointer";
+      c.addEventListener("click", () => {
+        const p = [+c.dataset.c, +c.dataset.r];
+        const i = picked.findIndex((q) => q[0] === p[0] && q[1] === p[1]);
+        if (i >= 0) picked.splice(i, 1); else if (picked.length < L.squares) picked.push(p);
+        refresh();
+      });
+    });
+    U.$("#dice").onclick = () => {
+      const all = [];
+      for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) all.push([c, r]);
+      picked = U.shuffle(all).slice(0, L.squares);
+      refresh();
+    };
+    U.$("#count").onclick = () => { current = 0; showStep3(); };
+    refresh();
+  }
+
+  /* ---------- 3. count each square ---------- */
+  function zoomTo(c, r) {
+    const w = cellW(), h = cellH(), m = 0.08;
+    svg.setAttribute("viewBox", `${c * w - w * m} ${r * h - h * m} ${w * (1 + 2 * m)} ${h * (1 + 2 * m)}`);
+    const x = c * w, y = r * h;
+    svg.querySelector(".overlay").innerHTML =
+      `<path d="M-9999,-9999 H99999 V99999 H-9999 Z M${x},${y} V${y + h} H${x + w} V${y} Z" fill="rgba(243,248,247,0.82)" fill-rule="evenodd"/>` +
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#c98a00" stroke-width="${w / 90}"/>`;
+  }
+  function inView(it, c, r) {
+    const w = cellW(), h = cellH();
+    return it.x > c * w - it.r * 0.6 && it.x < (c + 1) * w + it.r * 0.6 && it.y > r * h - it.r * 0.6 && it.y < (r + 1) * h + it.r * 0.6;
+  }
+  function drawMarks() {
+    const [c, r] = picked[current], key = cellKey(c, r);
+    const k = svg.viewBox.baseVal.width / (svg.getBoundingClientRect().width || 800); // scene units per screen pixel
+    let s = "";
+    (marks[key] || new Set()).forEach((id) => {
+      const it = scene.items[id];
+      s += `<circle class="mark" cx="${it.x}" cy="${it.y}" r="${it.r * 0.75}" stroke="#0072b2" stroke-width="${4 * k}"/><circle cx="${it.x}" cy="${it.y}" r="${7 * k}" fill="#0072b2" stroke="#fff" stroke-width="${2 * k}"/>`;
+    });
+    svg.querySelector(".marks").innerHTML = s;
+    U.$("#n").textContent = (marks[key] || new Set()).size;
+  }
+  function showStep3() {
+    setStep(3);
+    const [c, r] = picked[current], key = cellKey(c, r);
+    marks[key] = marks[key] || new Set();
+    zoomTo(c, r);
+    U.$("#stageHint").textContent = "";
+    const what = st.target === "copepod" ? "copepod" : "plankton";
+    panel.innerHTML = `
+      <h2>Square ${cellName(c, r)} <small class="hint">(${current + 1} of ${picked.length})</small></h2>
+      <p>Tap each ${what} to count it. Tap again to un-count.</p>
+      <div class="counter"><span class="big-number" id="n">0</span><span>counted</span></div>
+      <p class="fact" style="margin-top:12px"><b>Scientists' rule:</b> if one is cut by the edge, only count it if <b>more than half</b> of it is inside the square.</p>
+      <div class="row"><button class="btn" id="next">${current < picked.length - 1 ? "Next square" : "Finished counting"}</button></div>`;
+    drawMarks();
+    U.$("#next").onclick = () => {
+      if (current < picked.length - 1) { current++; showStep3(); } else showStep4();
+    };
+  }
+  svg.addEventListener("pointerdown", (e) => {
+    if (U.$("#steps .on")?.dataset.s !== "3") return;
+    const [c, r] = picked[current], key = cellKey(c, r);
+    const p = U.svgPoint(svg, e);
+    const it = Scene.hit(scene, p.x, p.y, (i) => inView(i, c, r));
+    if (!it) return;
+    if (marks[key].has(it.id)) marks[key].delete(it.id); else marks[key].add(it.id);
+    drawMarks();
+  });
+
+  /* ---------- 4. work it out ---------- */
+  function showStep4() {
+    setStep(4); whole();
+    Scene.grid(svg, scene, L.cols, L.rows, { labels: true });
+    U.$$(".overlay .cell", svg).forEach((c) => c.classList.toggle("done", picked.some((p) => p[0] == c.dataset.c && p[1] == c.dataset.r)));
+    const counts = picked.map((p) => marks[cellKey(p[0], p[1])].size);
+    const n = counts.length, sum = counts.reduce((a, b) => a + b, 0), total = L.cols * L.rows;
+    const mean = sum / n, est = Math.round(mean * total);
+    const meanShown = Number.isInteger(mean) ? mean : Math.round(mean * 10) / 10;
+    let grid = `<div class="mini-grid" style="grid-template-columns:repeat(${L.cols},1fr)">`;
+    for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+      const i = picked.findIndex((p) => p[0] === c && p[1] === r);
+      grid += `<div class="${i >= 0 ? "counted" : ""}" data-c="${c}" data-r="${r}">${i >= 0 ? counts[i] : "?"}</div>`;
+    }
+    grid += "</div>";
+    const line = (id, label, answer) => `<div class="work-line"><span class="sum">${label} =</span><input class="answer" id="${id}" inputmode="decimal" data-answer="${answer}"><button class="btn secondary" data-show="${id}">Show me</button></div>`;
+    panel.innerHTML = `
+      <h2>Work it out</h2>
+      <p>You counted <b>${counts.join(", ")}</b> in your ${n} square${n > 1 ? "s" : ""}. There are <b>${total}</b> squares altogether.</p>
+      ${grid}
+      <div class="work">
+        ${n > 1 ? line("a1", counts.join(" + "), sum) + line("a2", `${sum} ÷ ${n}`, meanShown) : ""}
+        ${line("a3", `${meanShown} × ${total}`, est)}
+      </div>
+      <p class="hint">${n > 1 ? "Add up, share between the squares to find the usual number in one square, then times by all the squares." : "One square had " + counts[0] + ", so all " + total + " squares together have about…"}</p>
+      <div class="row"><button class="btn secondary" id="fill">Fill every square</button><button class="btn" id="check">Check the real number</button></div>
+      <div id="workMsg"></div>`;
+    U.$$("[data-show]").forEach((b) => b.onclick = () => { const i = U.$("#" + b.dataset.show); i.value = i.dataset.answer; i.dispatchEvent(new Event("input")); });
+    U.$$(".work input").forEach((i) => i.addEventListener("input", () => {
+      const v = parseFloat(i.value), a = parseFloat(i.dataset.answer);
+      i.style.borderColor = isNaN(v) ? "" : Math.abs(v - a) < 0.051 + 0.01 * a ? "var(--good)" : "var(--try)";
+    }));
+    U.$("#fill").onclick = () => U.$$(".mini-grid div").forEach((d) => { if (!d.classList.contains("counted")) { d.textContent = meanShown; d.classList.add("filled"); } });
+    U.$("#check").onclick = () => { estimate = est; showStep5(counts); };
+  }
+
+  /* ---------- 5. check ---------- */
+  function showStep5(counts) {
+    setStep(5); whole();
+    svg.querySelector(".overlay").innerHTML = "";
+    const real = trueTotal();
+    const targets = scene.items.filter(isTarget);
+    const off = Math.abs(estimate - real), pct = real ? Math.round((100 * off) / real) : 0;
+    const msg = pct <= 10 ? "Wow – really close! &#127881;" : pct <= 25 ? "Pretty close – good science!" : "Quite far off. Can you think why?";
+    panel.innerHTML = `
+      <h2>The computer counted every one…</h2>
+      <div class="compare">
+        <div><small>Your guess</small><div class="big-number">${guess ?? "–"}</div></div>
+        <div><small>Your estimate</small><div class="big-number">${estimate}</div></div>
+        <div class="real"><small>Real number</small><div class="big-number" id="tick">0</div></div>
+      </div>
+      <div id="verdict"></div>
+      <p class="hint">Real number in your squares: ${picked.map((p) => `${cellName(p[0], p[1])} = ${trueInCell(p[0], p[1])}`).join(", ")}</p>
+      <div class="row"><button class="btn" id="again">Try another sample</button><button class="btn secondary" id="more">Same sample, different squares</button></div>`;
+    // animate the count
+    const g = svg.querySelector(".marks");
+    let i = 0;
+    const per = Math.max(1, Math.ceil(targets.length / 60));
+    const tick = setInterval(() => {
+      let s = "";
+      for (let k = 0; k < per && i < targets.length; k++, i++) {
+        const it = targets[i];
+        s += `<circle class="dot-true" cx="${it.x}" cy="${it.y}" r="${Math.max(5, it.r * 0.18)}"/>`;
+      }
+      g.insertAdjacentHTML("beforeend", s);
+      U.$("#tick").textContent = i;
+      if (i >= targets.length) {
+        clearInterval(tick);
+        U.say("#verdict", `${msg}<br>Your estimate was <b>${off}</b> away from the real number (${pct}% out).`, pct <= 25 ? "good" : "try");
+      }
+    }, 25);
+    addResult({ level: st.level, spread: st.spread, squares: picked.length, guess, estimate, real, pct });
+    U.$("#again").onclick = () => start();
+    U.$("#more").onclick = () => { picked = []; marks = {}; showStep2(); };
+  }
+
+  /* ---------- results table ---------- */
+  let results = U.store.get("tmtc-results", []);
+  function addResult(r) { results.push(r); U.store.set("tmtc-results", results); drawResults(); }
+  function drawResults() {
+    if (!results.length) { U.$("#results").innerHTML = `<p class="hint">Each time you check, your result is added here so you can compare.</p>`; return; }
+    U.$("#results").innerHTML = `<table class="results"><tr><th>#</th><th>Level</th><th>Sample</th><th>Squares counted</th><th>Guess</th><th>Estimate</th><th>Real</th><th>How far out</th></tr>` +
+      results.map((r, i) => `<tr><td>${i + 1}</td><td>${r.level}</td><td>${r.spread}</td><td>${r.squares}</td><td>${r.guess ?? "–"}</td><td>${r.estimate}</td><td>${r.real}</td><td>${r.pct}%</td></tr>`).join("") + "</table>";
+  }
+  U.$("#clearResults").onclick = () => { results = []; U.store.set("tmtc-results", results); drawResults(); U.$("#expOut").innerHTML = ""; };
+
+  /* ---------- computer experiment ---------- */
+  U.$("#experiment").onclick = () => {
+    const real = trueTotal(), total = L.cols * L.rows;
+    const cellCounts = [];
+    for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) cellCounts.push(trueInCell(c, r));
+    const sizes = [1, 3, 5, 10].filter((n) => n < total);
+    const runs = sizes.map((n) => {
+      const ests = [];
+      for (let k = 0; k < 100; k++) {
+        const pick = U.shuffle(cellCounts).slice(0, n);
+        ests.push(Math.round((pick.reduce((a, b) => a + b, 0) / n) * total));
+      }
+      return { n, ests, min: Math.min(...ests), max: Math.max(...ests) };
+    });
+    const hi = Math.max(real * 2, ...runs.map((r) => r.max)) || 1;
+    let h = `<h3 style="margin-top:16px">The computer picked random squares 100 times for this sample</h3><p class="hint">Each dot is one estimate. The red line is the real number (${real}). The shaded bar shows the lowest to highest estimate.</p>`;
+    runs.forEach((r) => {
+      h += `<div class="exp-row"><div>${r.n} square${r.n > 1 ? "s" : ""}</div><div class="exp-track"><div class="exp-range" style="left:${(100 * r.min) / hi}%;width:${Math.max(0.5, (100 * (r.max - r.min)) / hi)}%"></div>`;
+      r.ests.forEach((e) => (h += `<div class="exp-dot" style="left:${(100 * e) / hi}%"></div>`));
+      h += `<div class="exp-true" style="left:${(100 * real) / hi}%"></div></div></div>`;
+    });
+    h += `<p><b>What do you notice?</b> Which number of squares gives answers closest to the red line? Try it on a <b>patchy</b> sample too.</p>`;
+    U.$("#expOut").innerHTML = h;
+  };
+
+  if (window.PLANKTON_SCENES && PLANKTON_SCENES.length) U.$("#sourceWrap").classList.remove("hidden");
+  segs();
+  drawResults();
+  start();
+})();
+</script>
+</body>
+</html>

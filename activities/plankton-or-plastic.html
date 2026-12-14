@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plankton or plastic?</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-root="../" data-activity="plankton-or-plastic">
+<main>
+  <div class="row" style="margin-bottom:14px">
+    <div class="seg" id="level"><button data-v="easy" class="on">Easy</button><button data-v="hard">Hard</button></div>
+    <span class="spacer"></span><button class="btn secondary" id="new">New sample</button>
+  </div>
+  <div class="layout">
+    <div class="stage" id="stage"></div>
+    <div>
+      <div class="panel">
+        <h2>Find the plastic!</h2>
+        <p>Tiny bits of plastic are hiding among the plankton. Tap every piece you can find.</p>
+        <div class="row"><div><div class="big-number"><span id="found">0</span> / <span id="total">?</span></div><span class="hint">pieces tapped</span></div>
+          <span class="spacer"></span><div style="text-align:right"><div class="big-number" id="time">0</div><span class="hint">seconds</span></div></div>
+        <div class="row" style="margin-top:12px"><button class="btn" id="check">I've found them all</button></div>
+        <div id="msg"></div>
+        <div class="row" style="margin-top:12px;gap:16px">
+          <div style="text-align:center"><div id="ex1"></div><small>Plastic bits</small></div>
+          <div style="text-align:center"><div id="ex2"></div><small>Plastic fibres</small></div>
+        </div>
+      </div>
+      <div class="panel"><details class="teacher"><summary>For teachers</summary>
+        <p>Recognising living and non-living things (KS1), and how human activity can change environments and harm living things (Y4 Living things and their habitats). Discuss: how did the plastic get there? Many microplastic fibres come from washing clothes.</p>
+      </details></div>
+    </div>
+  </div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  let level = "easy", tagger, scene, timer, t0;
+  U.$("#ex1").innerHTML = PlanktonArt.icon("plasticFragment", { cls: "pen-icon" });
+  U.$("#ex2").innerHTML = PlanktonArt.icon("plasticFibre", { cls: "pen-icon", variant: 1 });
+  const isPlastic = (it) => PLANKTON_LISTS.plastic.includes(it.type);
+
+  function start() {
+    const rng = U.rng(U.newSeed());
+    const hard = level === "hard";
+    const mix = [];
+    const plank = ["copepod", "diatomChain", "dinoflagellate", "radiolarian", "crabLarva", "fishLarva", "arrowWorm", "diatomCentric"];
+    for (let i = 0; i < (hard ? 70 : 28); i++) mix.push({ type: U.pick(plank, rng), count: 1 });
+    mix.push({ type: "plasticFragment", count: hard ? 7 : 4 }, { type: "plasticFibre", count: hard ? 5 : 3 });
+    if (hard) mix.push({ type: "sandGrain", count: 6 }, { type: "detritus", count: 6 });
+    scene = Scene.generate(mix, { width: 1200, height: 800, size: hard ? 55 : 80, tries: 60 });
+    U.$("#stage").innerHTML = `<svg></svg>`;
+    const svg = U.$("#stage svg");
+    Scene.render(svg, scene);
+    tagger = new Tagger(svg, scene, [{ id: "plastic", label: "Plastic", color: "#e8604c", match: isPlastic }], {
+      onChange: (c) => (U.$("#found").textContent = c.plastic)
+    });
+    U.$("#found").textContent = 0;
+    U.$("#total").textContent = scene.items.filter(isPlastic).length;
+    U.$("#msg").innerHTML = "";
+    clearInterval(timer); t0 = Date.now();
+    timer = setInterval(() => (U.$("#time").textContent = Math.floor((Date.now() - t0) / 1000)), 500);
+  }
+
+  U.$("#check").onclick = () => {
+    clearInterval(timer);
+    const r = tagger.check().plastic;
+    tagger.locked = true;
+    const ok = r.missed === 0 && r.wrong === 0;
+    U.say("#msg", (ok ? `You found all ${r.truth} in ${U.$("#time").textContent} seconds! &#127881;` :
+      `You found <b>${r.correct}</b> of ${r.truth}.${r.wrong ? ` ${r.wrong} of your taps were not plastic.` : ""} Dashed circles show the ones you missed.`) +
+      `<p class="fact" style="margin-top:10px">${PLANKTON_TYPES.plasticFibre.fact}</p>`, ok ? "good" : "try");
+  };
+  U.$$("#level button").forEach((b) => b.onclick = () => { U.$$("#level button").forEach((x) => x.classList.toggle("on", x === b)); level = b.dataset.v; start(); });
+  U.$("#new").onclick = start;
+  start();
+})();
+</script>
+</body>
+</html>

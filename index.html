@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plankton lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>Plankton lab</h1>
+        <p>Plankton are tiny living things that drift in the sea. Scientists count them, sort them and measure them to find out how healthy the ocean is. Now it's your turn!</p>
+      </div>
+      <div class="hero-art" id="heroArt"></div>
+    </div>
+  </section>
+  <main id="list"></main>
+
+  <script src="data/plankton-types.js"></script>
+  <script src="data/activities.js"></script>
+  <script src="js/plankton-art.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    ["copepod", "diatomChain", "crabLarva"].forEach((t) => {
+      document.getElementById("heroArt").insertAdjacentHTML("beforeend", PlanktonArt.icon(t, { drawingOnly: true }));
+    });
+    const groups = [];
+    ACTIVITIES.forEach((a) => { if (!groups.includes(a.skill)) groups.push(a.skill); });
+    const list = document.getElementById("list");
+    groups.forEach((g) => {
+      const sec = U.el("section", { class: "skill-group" }, `<h2>${g}</h2>`);
+      const grid = U.el("div", { class: "act-grid" });
+      ACTIVITIES.filter((a) => a.skill === g).forEach((a) => {
+        grid.insertAdjacentHTML("beforeend",
+          `<a class="act ${a.status === "main" ? "main" : ""}" href="activities/${a.id}.html">
+             ${PlanktonArt.icon(a.icon, { drawingOnly: true })}
+             <div><h3>${a.title}</h3><p>${a.blurb}</p>
+             <span class="tag">${a.years}</span>${a.status === "main" ? ' <span class="tag star">Start here</span>' : ""}</div>
+           </a>`);
+      });
+      sec.appendChild(grid);
+      list.appendChild(sec);
+    });
+    list.insertAdjacentHTML("beforeend", `<p class="hint" style="margin-top:30px">Prototype for testing ideas. Plankton drawings are made for this project; see <code>images/CREDITS.md</code> for any photos used. Tools for staff: <a href="tools/gallery.html">drawing gallery</a> · <a href="tools/annotate.html">mark up a photo</a></p>`);
+  </script>
+</body>
+</html>

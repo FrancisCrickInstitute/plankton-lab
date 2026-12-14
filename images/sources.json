@@ -1,0 +1,87 @@
+{
+  "_about": "Image sources for the plankton activities. Run scripts/fetch_images.py to download them into the folders below with licence details. 'commons' = one Wikimedia Commons file; 'commons_category' = up to 'limit' files from a Commons category (only openly licensed files are kept); 'url' = a direct download whose licence is recorded here; 'manual' = download by hand from the page. Licences of Commons files are read from Commons itself at download time.",
+  "groups": {
+    "phytoplankton/diatoms": [
+      { "commons": "File:Diatoms through the microscope.jpg", "note": "NOAA, public domain. Credit: Prof. Gordon T. Taylor, Stony Brook University" },
+      { "commons_category": "Category:Diatoms", "limit": 12 },
+      { "commons_category": "Category:Chaetoceros", "limit": 6, "note": "chain diatoms" }
+    ],
+    "phytoplankton/dinoflagellates": [
+      { "commons_category": "Category:Ceratium", "limit": 8 },
+      { "commons_category": "Category:Tripos (dinoflagellate)", "limit": 8 },
+      { "commons_category": "Category:Noctiluca scintillans", "limit": 6 }
+    ],
+    "phytoplankton/coccolithophores": [
+      { "commons_category": "Category:Coccolithophores", "limit": 8 },
+      { "commons_category": "Category:Emiliania huxleyi", "limit": 6 }
+    ],
+    "zooplankton/copepods": [
+      { "url": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_fish3250.jpg", "file": "noaa-copepod-fish3250.jpg", "title": "Zooplankton. Copepod.", "author": "Matt Wilson/Jay Clark, NOAA Fisheries", "licence": "Public domain (NOAA Photo Library)", "source": "https://noaa.gov/media/79068" },
+      { "url": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_fish3258.jpg", "file": "noaa-copepod-fish3258.jpg", "title": "Zooplankton. Copepod.", "author": "Matt Wilson/Jay Clark, NOAA Fisheries", "licence": "Public domain (NOAA Photo Library)", "source": "https://noaa.gov/media/79827" },
+      { "url": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_fish3268.jpg", "file": "noaa-copepod-eggs-fish3268.jpg", "title": "Zooplankton. Copepod with eggs.", "author": "Matt Wilson/Jay Clark, NOAA Fisheries", "licence": "Public domain (NOAA Photo Library)", "source": "https://www.noaa.gov/media/digital-library-photo/pl23fish3268jpg-0" },
+      { "url": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_fish3287.jpg", "file": "noaa-copepod-eggs-fish3287.jpg", "title": "Zooplankton. Copepod with eggs.", "author": "Matt Wilson/Jay Clark, NOAA Fisheries", "licence": "Public domain (NOAA Photo Library)", "source": "https://noaa.gov/media/79879" },
+      { "url": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_fis01019.jpg", "file": "noaa-copepod-fish-eggs-fis01019.jpg", "title": "A copepod and fish eggs seen under the microscope", "author": "Collection of Allen Shimada, NOAA/NMFS/OST", "licence": "Public domain (NOAA Photo Library) - check credit line", "source": "https://noaa.gov/media/65990" },
+      { "commons": "File:Copépodo Boeckella gracilis en campo oscuro.jpg", "note": "freshwater copepod, dark field" },
+      { "commons_category": "Category:Copepoda", "limit": 12 },
+      { "commons_category": "Category:Calanus", "limit": 6 }
+    ],
+    "zooplankton/arrow-worms": [
+      { "commons_category": "Category:Chaetognatha", "limit": 8 }
+    ],
+    "zooplankton/jellyfish": [
+      { "commons_category": "Category:Hydromedusae", "limit": 8 },
+      { "commons_category": "Category:Ctenophora", "limit": 6, "note": "comb jellies - also plankton" }
+    ],
+    "zooplankton/radiolarians-forams": [
+      { "commons_category": "Category:Radiolaria", "limit": 8 },
+      { "commons_category": "Category:Planktonic foraminifera", "limit": 8 },
+      { "commons_category": "Category:Foraminifera", "limit": 6 }
+    ],
+    "larvae/crab": [
+      { "commons": "File:Zoea-stage larva (king crab - Paralithodes platypus).jpg", "note": "NOAA, public domain" },
+      { "commons": "File:Homarus gammarus zoea.jpg", "note": "lobster larva" },
+      { "commons_category": "Category:Zoeae", "limit": 12 },
+      { "commons_category": "Category:Megalopae", "limit": 6 }
+    ],
+    "larvae/fish": [
+      { "commons_category": "Category:Fish larvae", "limit": 10 },
+      { "commons_category": "Category:Ichthyoplankton", "limit": 8 }
+    ],
+    "larvae/starfish-urchin": [
+      { "commons_category": "Category:Bipinnaria", "limit": 6 },
+      { "commons_category": "Category:Pluteus larvae", "limit": 6 },
+      { "commons_category": "Category:Echinoderm larvae", "limit": 8 }
+    ],
+    "larvae/copepod-nauplius": [
+      { "commons_category": "Category:Nauplii", "limit": 8 },
+      { "commons_category": "Category:Metanauplii", "limit": 4 }
+    ],
+    "adults": [
+      { "commons_category": "Category:Carcinus maenas", "limit": 4, "note": "shore crab" },
+      { "commons_category": "Category:Asterias rubens", "limit": 4, "note": "common starfish" },
+      { "commons_category": "Category:Clupea harengus", "limit": 4, "note": "herring" },
+      { "commons_category": "Category:Fratercula arctica", "limit": 4, "note": "puffin" },
+      { "commons_category": "Category:Echinus esculentus", "limit": 4, "note": "edible sea urchin" }
+    ],
+    "not-plankton/microplastics": [
+      { "commons": "File:Microplastics in sediments.jpg" },
+      { "commons_category": "Category:Microplastics", "limit": 10 },
+      { "manual": "https://www.usgs.gov/media/images/microscope-image-microplastic-fragments", "title": "Microscope image of microplastic fragments", "licence": "Public domain (USGS)" }
+    ],
+    "not-plankton/sand-detritus": [
+      { "commons_category": "Category:Sand under microscope", "limit": 6 },
+      { "commons_category": "Category:Marine snow", "limit": 4 }
+    ],
+    "not-plankton/bubbles": [
+      { "commons_category": "Category:Air bubbles", "limit": 4, "note": "pick ones that look like a microscope slide" }
+    ],
+    "scenes": [
+      { "commons": "File:Marine microplankton.jpg", "note": "mixed microplankton" },
+      { "commons": "File:Diatoms through the microscope.jpg", "note": "good for counting" },
+      { "url": "https://s3.amazonaws.com/s3-east-testmedia-noaa.woc.noaa.gov/dam/Photos/legacy/pl23_fis00348.jpg", "file": "noaa-copepods-krill-fis00348.jpg", "title": "Through the microscope - copepods and krill", "author": "Crew and officers of NOAA Ship MILLER FREEMAN", "licence": "Public domain (NOAA Photo Library)", "source": "https://noaa.gov/media/63452" },
+      { "commons_category": "Category:Plankton", "limit": 15 },
+      { "commons_category": "Category:Zooplankton", "limit": 10 },
+      { "commons_category": "Category:Phytoplankton", "limit": 10 }
+    ]
+  }
+}

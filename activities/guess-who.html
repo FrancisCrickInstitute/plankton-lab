@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plankton Guess Who</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .mystery { text-align: center; }
+    .mystery svg, .mystery img { width: 300px; height: 300px; background: radial-gradient(#f3f8f7, #cfe2e1); border-radius: 50%; }
+    .q { font-size: 26px; font-weight: 800; margin: 6px 0 16px; min-height: 2.4em; }
+    .path { display: grid; gap: 4px; margin-top: 14px; font-size: 15px; }
+    .path div { background: var(--foam); border-radius: 8px; padding: 4px 10px; }
+    .path div.bad { background: #fdeedd; border-left: 5px solid var(--try); }
+    .yesno .btn { font-size: 24px; padding: 14px 34px; }
+    .tree ul { list-style: none; padding-left: 18px; border-left: 2px dashed var(--sea-light); margin: 4px 0; }
+    .tree li { margin: 4px 0; font-size: 15px; }
+    .tree .leaf { font-weight: 800; color: var(--navy); }
+  </style>
+</head>
+<body data-root="../" data-activity="guess-who">
+<main>
+  <div class="layout" style="grid-template-columns: 380px 1fr">
+    <div class="panel mystery">
+      <h2>Mystery plankton</h2>
+      <div id="mystery"></div>
+      <button class="btn secondary" id="new" style="margin-top:12px">New mystery</button>
+    </div>
+    <div class="panel">
+      <p class="hint">Look closely at the mystery plankton and answer each question. The key will tell you its name.</p>
+      <div class="q" id="q"></div>
+      <div class="row yesno" id="yn"><button class="btn" id="yes">Yes</button><button class="btn warm" id="no">No</button><span class="spacer"></span><button class="btn secondary" id="back">&#8630; Back</button></div>
+      <div id="msg"></div>
+      <div class="path" id="path"></div>
+      <details style="margin-top:16px"><summary class="hint" style="cursor:pointer">See the whole key</summary><div class="tree" id="tree"></div></details>
+    </div>
+  </div>
+  <div class="panel"><details class="teacher"><summary>For teachers</summary>
+    <p>Using a branching (dichotomous) key to identify living things – Y4 and Y6 Living things and their habitats. Extension: give pairs a few plankton cards and ask them to write their own yes/no key.</p>
+  </details></div>
+</main>
+<script src="../data/plankton-types.js"></script>
+<script src="../data/activities.js"></script>
+<script src="../js/plankton-art.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  const KEY = {
+    q: "Can you see eyes, legs or a tail?",
+    yes: { q: "Does it have very long feelers (antennae) at the front?", yes: "copepod",
+      no: { q: "Does it have a long spike sticking out of its back?", yes: "crabLarva",
+        no: { q: "Is it long and thin?", yes: { q: "Can you see a big dark eye?", yes: "fishLarva", no: "arrowWorm" }, no: "nauplius" } } },
+    no: { q: "Is it made of a chain of little boxes?", yes: "diatomChain",
+      no: { q: "Is it covered in long thin spikes all the way round?", yes: "radiolarian",
+        no: { q: "Does it have long horns?", yes: "dinoflagellate",
+          no: { q: "Is it shaped like a bell or an umbrella, with dangly tentacles?", yes: "jellyfish",
+            no: { q: "Does it have long thin arms, like a tent?", yes: "urchinLarva",
+              no: { q: "Is it made of round rooms joined in a spiral?", yes: "foraminifera",
+                no: { q: "Is it shaped like a boat?", yes: "diatomPennate",
+                  no: { q: "Is it covered with little white plates?", yes: "coccolithophore",
+                    no: { q: "Is it a round disc with lines like the spokes of a wheel?", yes: "diatomCentric", no: "starfishLarva" } } } } } } } } }
+  };
+  const leaves = [];
+  (function walk(n) { if (typeof n === "string") leaves.push(n); else { walk(n.yes); walk(n.no); } })(KEY);
+
+  let mystery, node, path;
+  function correctPath(target) {
+    const out = [];
+    (function find(n, acc) {
+      if (typeof n === "string") { if (n === target) out.push(...acc); return; }
+      find(n.yes, acc.concat([[n.q, "yes"]])); find(n.no, acc.concat([[n.q, "no"]]));
+    })(KEY, []);
+    return out;
+  }
+  function start() {
+    mystery = U.pick(leaves.filter((l) => l !== mystery));
+    U.$("#mystery").innerHTML = PlanktonArt.icon(mystery, { variant: Math.floor(Math.random() * 4), root: "../" });
+    node = KEY; path = [];
+    U.$("#msg").innerHTML = "";
+    show();
+  }
+  function show() {
+    U.$("#path").innerHTML = path.map((p) => `<div>${p[0]} <b>${p[1] === "yes" ? "Yes" : "No"}</b></div>`).join("");
+    if (typeof node === "string") {
+      U.$("#q").textContent = `The key says: it's a ${U.name(node).toLowerCase()}!`;
+      U.$("#yes").disabled = U.$("#no").disabled = true;
+      if (node === mystery) {
+        U.say("#msg", `Correct! &#127881; <p class="fact" style="margin-top:8px">${PLANKTON_TYPES[node].fact}</p><button class="btn" onclick="document.getElementById('new').click()">Next mystery</button>`, "good");
+      } else {
+        const good = correctPath(mystery);
+        const bad = path.findIndex((p, i) => !good[i] || good[i][1] !== p[1]);
+        U.$$("#path div")[bad]?.classList.add("bad");
+        U.say("#msg", `Hmm, that's not quite right. Look again at the highlighted question – was your answer right? Press <b>Back</b> to change it.`, "try");
+      }
+      return;
+    }
+    U.$("#yes").disabled = U.$("#no").disabled = false;
+    U.$("#q").textContent = node.q;
+  }
+  function answer(a) { path.push([node.q, a]); node = node[a]; show(); }
+  U.$("#yes").onclick = () => answer("yes");
+  U.$("#no").onclick = () => answer("no");
+  U.$("#back").onclick = () => {
+    if (!path.length) return;
+    path.pop(); node = KEY; path.forEach((p) => (node = node[p[1]])); U.$("#msg").innerHTML = ""; show();
+  };
+  U.$("#new").onclick = start;
+  (function tree() {
+    const r = (n) => typeof n === "string" ? `<span class="leaf">${PlanktonArt.icon(n, { cls: "chart-icon", root: "../" })} ${U.name(n)}</span>` :
+      `${n.q}<ul><li>Yes → ${r(n.yes)}</li><li>No → ${r(n.no)}</li></ul>`;
+    U.$("#tree").innerHTML = r(KEY);
+  })();
+  start();
+})();
+</script>
+</body>
+</html>
