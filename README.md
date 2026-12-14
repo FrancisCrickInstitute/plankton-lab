@@ -15,6 +15,7 @@ system font).
 
 | | Activity | Skill |
 |---|---|---|
+| | [Meet the plankton](activities/meet-the-plankton.html) | Getting to know plankton (drawings beside real photos) |
 | ⭐ | [Too many to count!](activities/too-many-to-count.html) | Counting & estimating (sub-sampling) |
 | | [Plankton spotter](activities/spotter-grid.html) | Counting |
 | | [Count by type](activities/count-by-type.html) | Counting with a key, charts |
@@ -45,6 +46,7 @@ js/plankton-art.js       SVG drawings of every plankton type (made for this proj
 js/common.js             header + activity switcher, sample generator, click-to-mark, charts
 data/plankton-types.js   names, groups, sizes and facts for each type; optional photo
 data/activities.js       list of activities (home page + switcher menu)
+data/photos.js           real photos shown beside the drawings in "Meet the plankton"
 data/scenes.js           real photo samples for "Too many to count" (empty for now)
 images/                  real photos, grouped; see images/README.md
 scripts/fetch_images.py  downloads openly licensed photos + writes credits
