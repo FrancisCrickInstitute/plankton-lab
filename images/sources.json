@@ -8,7 +8,7 @@
     ],
     "phytoplankton/dinoflagellates": [
       { "commons_category": "Category:Ceratium", "limit": 8 },
-      { "commons_category": "Category:Tripos (dinoflagellate)", "limit": 8 },
+      { "commons_category": "Category:Ceratium tripos", "limit": 8 },
       { "commons_category": "Category:Noctiluca scintillans", "limit": 6 }
     ],
     "phytoplankton/coccolithophores": [
