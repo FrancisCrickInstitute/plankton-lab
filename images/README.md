@@ -50,7 +50,10 @@ quality, confusing for children), then run
 python3 scripts/fetch_images.py --rebuild
 ```
 
-to tidy the credits. Add your own sources to `sources.json` and rerun – files
+to tidy the credits. Shrink the photos you keep to at most 800 px JPEG
+before committing (on a Mac: `sips -s format jpeg -Z 800 photo.png --out photo.jpg`,
+then rename its entry in `_credits.json` and run `--rebuild`), so the repository
+stays small. Add your own sources to `sources.json` and rerun – files
 already downloaded are not fetched again.
 
 ## Using a photo in the activities
