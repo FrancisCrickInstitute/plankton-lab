@@ -83,11 +83,19 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   const LEVELS = {
     easy:   { cols: 3, rows: 3, total: [35, 55],   size: 78, types: ["copepod", "diatomCentric", "crabLarva"], extras: 0, squares: 2 },
     medium: { cols: 5, rows: 5, total: [140, 220], size: 50, types: ["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "fishLarva", "radiolarian"], extras: 12, squares: 3 },
     hard:   { cols: 8, rows: 8, total: [450, 650], size: 32, types: ["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "diatomPennate", "radiolarian", "nauplius", "arrowWorm"], extras: 40, squares: 5 }
   };
+  // The types above are first choices: swap in included ones, keeping the same number where possible.
+  Object.values(LEVELS).forEach((l) => (l.types = U.prefer(l.types, PLANKTON_LISTS.plankton, l.types.length)));
+  const EXTRAS = U.prefer(["sandGrain", "bubble", "detritus"], PLANKTON_LISTS.notPlankton, 3);
+  if (!PLANKTON_LISTS.plankton.includes("copepod")) {
+    U.$("#target").classList.add("hidden");
+    U.$("#target").previousElementSibling.classList.add("hidden");
+  }
   let W = 1200, H = 800;
   const svg = U.$("#sample"), panel = U.$("#panel");
   let st = { level: "medium", spread: "even", target: "all", source: "drawn" };
@@ -119,7 +127,7 @@
     const weights = L.types.map((t, i) => (t === "copepod" ? 3 : 1 + rng()));
     const wsum = weights.reduce((a, b) => a + b, 0);
     L.types.forEach((t, i) => mix.push({ type: t, count: Math.max(1, Math.round((total * weights[i]) / wsum)) }));
-    if (L.extras) ["sandGrain", "bubble", "detritus"].forEach((t) => mix.push({ type: t, count: Math.round(L.extras / 3) }));
+    if (L.extras) EXTRAS.forEach((t) => mix.push({ type: t, count: Math.round(L.extras / EXTRAS.length) }));
     return Scene.generate(mix, { seed, width: W, height: H, size: L.size, patchy: st.spread === "patchy", spread: 0.09 });
   }
 

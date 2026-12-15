@@ -10,7 +10,7 @@
 <main>
   <div class="row" style="margin-bottom:14px">
     <div class="seg" id="size"><button data-v="4x3" class="on">12 squares</button><button data-v="6x4">24 squares</button></div>
-    <div class="seg" id="tricks"><button data-v="no">Plankton only</button><button data-v="yes" class="on">Add sand &amp; bubbles</button></div>
+    <div class="seg" id="tricks"><button data-v="no">Plankton only</button><button data-v="yes" class="on">Add things that aren't plankton</button></div>
     <span class="spacer"></span><button class="btn secondary" id="new">New sample</button>
   </div>
   <div class="layout">
@@ -42,18 +42,21 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   const svg = U.$("#s");
   let cols = 4, rows = 3, tricks = true, scene, chosen, checked;
   const isPlankton = (it) => PLANKTON_LISTS.plankton.includes(it.type);
+  const POOL = U.prefer(["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "crabLarva", "fishLarva", "jellyfish", "radiolarian", "starfishLarva"], PLANKTON_LISTS.plankton, 9);
+  const TRICKS = U.prefer(["sandGrain", "bubble", "detritus"], PLANKTON_LISTS.notPlankton, 3);
+  if (!TRICKS.length) { tricks = false; U.$("#tricks").classList.add("hidden"); }
 
   function start() {
     const rng = U.rng(U.newSeed());
     const n = cols * rows;
-    const pool = ["copepod", "diatomCentric", "diatomChain", "dinoflagellate", "crabLarva", "fishLarva", "jellyfish", "radiolarian", "starfishLarva"];
     const mix = [];
     const nPlank = Math.round(n * (0.45 + rng() * 0.2));
-    for (let i = 0; i < nPlank; i++) mix.push({ type: U.pick(pool, rng), count: 1 });
-    if (tricks) ["sandGrain", "bubble", "detritus"].forEach((t) => mix.push({ type: t, count: Math.round(n / 8) + 1 }));
+    for (let i = 0; i < nPlank; i++) mix.push({ type: U.pick(POOL, rng), count: 1 });
+    if (tricks) TRICKS.forEach((t) => mix.push({ type: t, count: Math.round((3 * n) / (8 * TRICKS.length)) + 1 }));
     scene = Scene.generate(mix, { width: 1200, height: 800, size: cols === 4 ? 95 : 70, tries: 80 });
     Scene.render(svg, scene);
     Scene.grid(svg, scene, cols, rows);

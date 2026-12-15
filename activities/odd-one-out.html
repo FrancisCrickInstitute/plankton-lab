@@ -29,6 +29,7 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   const SETS = [
     { items: ["copepod", "crabLarva", "fishLarva", "diatomCentric"], odd: "diatomCentric", why: "It's <b>plant-like</b> – it makes its own food from sunlight. The others are animals that eat other things." },
     { items: ["diatomCentric", "diatomPennate", "diatomChain", "plasticFragment"], odd: "plasticFragment", why: "It's <b>not alive</b>! It's a bit of plastic. The others are all diatoms." },
@@ -39,7 +40,23 @@
     { items: ["dinoflagellate", "diatomChain", "coccolithophore", "starfishLarva"], odd: "starfishLarva", why: "The starfish larva is an <b>animal</b>. The others are plant-like plankton." },
     { items: ["radiolarian", "foraminifera", "diatomCentric", "copepod"], odd: "copepod", why: "The copepod is made of <b>lots of cells</b>, with legs and an eye. The others are each just <b>one cell</b> inside a hard shell." }
   ];
-  const order = U.shuffle(SETS);
+  const L = PLANKTON_LISTS;
+  // More sets made from the included types: 3 alike (or 2, if that's all there are) and 1 different.
+  const RULES = [
+    { same: L.zoo, odd: L.phyto, why: (t) => `The ${U.lname(t)} is <b>plant-like</b> – it makes its own food from sunlight. The others are animals that eat other things.` },
+    { same: L.phyto, odd: L.zoo, why: (t) => `The ${U.lname(t)} is an <b>animal</b>. The others are plant-like plankton.` },
+    { same: L.plankton, odd: L.notPlankton, why: (t) => `The ${U.lname(t)} is <b>not alive</b>. The others are all living plankton.` },
+    { same: L.notPlankton, odd: L.plankton, why: (t) => `The ${U.lname(t)} is the only one that's <b>alive</b>.` },
+    { same: L.zooForever, odd: L.larvae, why: (t) => `The ${U.lname(t)} is a <b>baby</b> that will grow up and leave the plankton. The others stay plankton <b>all their lives</b>.` },
+    { same: L.larvae, odd: L.zooForever, why: (t) => `The ${U.lname(t)} stays in the plankton <b>all its life</b>. The others are <b>babies</b> that will grow up into something else.` }
+  ];
+  const made = RULES.filter((r) => r.same.length >= 2 && r.odd.length).map((r) => {
+    const odd = U.pick(r.odd);
+    return { items: U.shuffle(r.same).slice(0, 3).concat([odd]), odd, why: r.why(odd) };
+  });
+  const handMade = SETS.filter((s) => s.items.every((t) => L.plankton.includes(t) || L.notPlankton.includes(t)));
+  // Hand-written sets first, topped up to at least 6 with made ones.
+  const order = U.shuffle(handMade.concat(made.slice(0, Math.max(0, 6 - handMade.length))));
   let i = 0, done = false;
   function show() {
     const s = order[i % order.length];
@@ -62,8 +79,8 @@
       U.say("#msg", `Yes! ${s.why}`, "good");
     } else {
       c.classList.add("selected");
-      U.say("#msg", `Good thinking – <b>why</b> did you pick the ${U.name(t).toLowerCase()}? If you can explain it, that's a good answer too!<br>Scientists might pick a different one… can you find it? <button class="btn secondary" id="reveal" style="margin-left:8px">Show me</button>`, "try");
-      U.$("#reveal").onclick = () => { U.$(`#set .card[data-type="${s.odd}"]`).classList.add("right"); done = true; U.say("#msg", `Scientists might choose the ${U.name(s.odd).toLowerCase()}. ${s.why}`, "info"); };
+      U.say("#msg", `Good thinking – <b>why</b> did you pick the ${U.lname(t)}? If you can explain it, that's a good answer too!<br>Scientists might pick a different one… can you find it? <button class="btn secondary" id="reveal" style="margin-left:8px">Show me</button>`, "try");
+      U.$("#reveal").onclick = () => { U.$(`#set .card[data-type="${s.odd}"]`).classList.add("right"); done = true; U.say("#msg", `Scientists might choose the ${U.lname(s.odd)}. ${s.why}`, "info"); };
     }
   }
   U.$("#next").onclick = () => { i++; show(); };

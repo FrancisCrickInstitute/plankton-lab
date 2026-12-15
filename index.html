@@ -24,19 +24,20 @@
   <script src="js/plankton-art.js"></script>
   <script src="js/common.js"></script>
   <script>
-    ["copepod", "diatomChain", "crabLarva"].forEach((t) => {
+    U.prefer(["copepod", "diatomChain", "crabLarva"], PLANKTON_LISTS.plankton, 3).forEach((t) => {
       document.getElementById("heroArt").insertAdjacentHTML("beforeend", PlanktonArt.icon(t, { drawingOnly: true }));
     });
+    const shown = ACTIVITIES.filter((a) => U.activityReady(a));
     const groups = [];
-    ACTIVITIES.forEach((a) => { if (!groups.includes(a.skill)) groups.push(a.skill); });
+    shown.forEach((a) => { if (!groups.includes(a.skill)) groups.push(a.skill); });
     const list = document.getElementById("list");
     groups.forEach((g) => {
       const sec = U.el("section", { class: "skill-group" }, `<h2>${g}</h2>`);
       const grid = U.el("div", { class: "act-grid" });
-      ACTIVITIES.filter((a) => a.skill === g).forEach((a) => {
+      shown.filter((a) => a.skill === g).forEach((a) => {
         grid.insertAdjacentHTML("beforeend",
           `<a class="act ${a.status === "main" ? "main" : ""}" href="activities/${a.id}.html">
-             ${PlanktonArt.icon(a.icon, { drawingOnly: true })}
+             ${PlanktonArt.icon(U.activityIcon(a), { drawingOnly: true })}
              <div><h3>${a.title}</h3><p>${a.blurb}</p>
              <span class="tag">${a.years}</span>${a.status === "main" ? ' <span class="tag star">Start here</span>' : ""}</div>
            </a>`);

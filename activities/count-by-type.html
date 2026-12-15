@@ -38,12 +38,17 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   const COLORS = ["var(--pen1)", "var(--pen2)", "var(--pen3)", "var(--pen4)", "var(--pen5)"];
   const HEX = ["#0072b2", "#e69f00", "#009e73", "#cc79a7", "#d55e00"];
   const SETS = {
-    1: ["copepod", "diatomCentric", "crabLarva"],
-    2: ["copepod", "diatomCentric", "dinoflagellate", "fishLarva", "radiolarian"]
+    1: U.prefer(["copepod", "diatomCentric", "crabLarva"], PLANKTON_LISTS.plankton, 3),
+    2: U.prefer(["copepod", "diatomCentric", "dinoflagellate", "fishLarva", "radiolarian"], PLANKTON_LISTS.plankton, 5)
   };
+  // With fewer than 5 included types, the second level has fewer kinds (or isn't needed).
+  const harder = U.$('#level button[data-v="2"]');
+  harder.textContent = SETS[2].length + " kinds";
+  harder.classList.toggle("hidden", SETS[2].length <= SETS[1].length);
   let level = "1", chartType = "picto", tagger, scene, pens;
   const svgHolder = U.$(".stage");
 

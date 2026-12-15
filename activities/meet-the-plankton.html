@@ -35,7 +35,7 @@
 <main>
   <div class="panel">
     <h2>Meet the plankton</h2>
-    <p>Plankton are living things that drift in the sea. Some are like tiny plants, some are tiny animals, and some are babies that will grow up into something else. Meet five of them, and one thing that isn't plankton at all.</p>
+    <p>Plankton are living things that drift in the sea. Some are like tiny plants, some are tiny animals, and some are babies that will grow up into something else.<span id="meet"></span></p>
     <div class="row" id="viewRow">
       <span class="hint">Show:</span>
       <div class="seg" role="group" aria-label="What to show">
@@ -49,7 +49,7 @@
   <div id="kinds"></div>
   <div class="panel" style="margin-top:20px"><details class="teacher"><summary>For teachers</summary>
     <p>A reference page to look at before or after the other activities. Ask: what's the same and what's different between the drawing and the real photo? Why might a scientist draw something instead of photographing it?</p>
-    <p>Sizes are typical lengths, rounded, and compared with everyday things rather than given in micrometres (µm), which aren't taught at primary school. For reference: boat diatom about 90 µm, horned dinoflagellate 250 µm, grain of sand 500 µm, copepod 1.5 mm, little jellyfish 5 mm, bristle worm larva 200 µm (at 3 days old). Photos are openly licensed; who took each one is shown under it and in <code>images/CREDITS.md</code>.</p>
+    <p>Sizes are typical lengths, rounded, and compared with everyday things rather than given in micrometres (µm), which aren't taught at primary school. For reference: <span id="sizeList"></span>. Photos are openly licensed; who took each one is shown under it and in <code>images/CREDITS.md</code>.</p>
   </details></div>
 </main>
 <script src="../data/plankton-types.js"></script>
@@ -59,17 +59,18 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
-  // A few types, one for each step in size, so the size comparisons stay simple.
+  if (!U.ready()) return;
+  const L = PLANKTON_LISTS;
   const KINDS = [
-    { title: "Plant-like plankton", list: ["diatomPennate", "dinoflagellate"],
+    { title: "Plant-like plankton", list: L.phyto,
       blurb: "They make their own food from sunlight, like plants do." },
-    { title: "Animal-like plankton", list: ["copepod", "jellyfish"],
+    { title: "Animal-like plankton", list: L.zooForever,
       blurb: "They eat other plankton. These stay plankton all their lives." },
-    { title: "Plankton babies", list: ["bristleWormLarva"],
+    { title: "Plankton babies", list: L.larvae,
       blurb: "These babies drift in the plankton, then grow up into something else." },
-    { title: "Not plankton", list: ["sandGrain"],
+    { title: "Not plankton", list: L.notPlankton,
       blurb: "Scientists see these on their microscope slides too. Don't be fooled!" }
-  ];
+  ].filter((k) => k.list.length);
   // Written for ages 5–11, who don't yet know micrometres or (until Y4–Y5) decimals.
   // Comparisons are rough: hair about 0.07 mm wide, salt 0.3 mm, sugar 0.5 mm,
   // pinhead 1–2 mm, grain of rice about 6 mm.
@@ -137,6 +138,14 @@
     if (info.fact) c.appendChild(U.el("p", { class: "fact" }, info.fact));
     return c;
   }
+
+  const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  const say = (n) => WORDS[n] || String(n);
+  const nNot = L.notPlankton.length;
+  U.$("#meet").textContent = ` Meet ${say(L.plankton.length)} of them` +
+    (nNot ? `, and ${nNot === 1 ? "one thing that isn't" : say(nNot) + " things that aren't"} plankton at all.` : ".");
+  const um = (n) => n >= 1000 ? `${n / 1000} mm` : `${n} µm`;
+  U.$("#sizeList").textContent = KINDS.flatMap((k) => k.list).map((t) => `${U.lname(t)} ${um(U.info(t).sizeUm)}`).join(", ");
 
   const root = U.$("#kinds");
   KINDS.forEach((k) => {

@@ -13,7 +13,20 @@
  *          "larva"   = a baby that will grow up and leave the plankton
  * sizeUm:  typical length in micrometres (1000 µm = 1 mm)
  * scene:   relative size when drawn in a sample (1 = medium)
+ * plastic: true for microplastics
  */
+
+/*
+ * The plankton (and not-plankton) the activities use. Change this list to
+ * change every activity: each one builds its samples, cards and questions from
+ * it, and an activity that can't work with the list is hidden (see `needs` in
+ * data/activities.js).
+ * Set it to null to use every type.
+ */
+window.PLANKTON_INCLUDED = [
+  "diatomPennate", "dinoflagellate", "copepod", "jellyfish", "bristleWormLarva", "sandGrain"
+];
+
 window.PLANKTON_TYPES = {
   diatomCentric: {
     name: "Round diatom", group: "phyto", stage: "forever", sizeUm: 120, scene: 0.55,
@@ -98,12 +111,12 @@ window.PLANKTON_TYPES = {
 
   /* Not plankton */
   plasticFragment: {
-    name: "Plastic bit", group: "none", sizeUm: 800, scene: 0.55,
+    name: "Plastic bit", group: "none", plastic: true, sizeUm: 800, scene: 0.55,
     fact: "Small pieces of plastic are called microplastics. Plankton animals can eat them by mistake.",
     photo: null
   },
   plasticFibre: {
-    name: "Plastic fibre", group: "none", sizeUm: 3000, scene: 1.1,
+    name: "Plastic fibre", group: "none", plastic: true, sizeUm: 3000, scene: 1.1,
     fact: "Fibres from clothes wash into the sea. They are one of the commonest microplastics.",
     photo: null
   },
@@ -135,13 +148,25 @@ window.PLANKTON_TYPES = {
   sun: { name: "Sun", group: "other", photo: null }
 };
 
-/* Handy lists */
-window.PLANKTON_LISTS = {
-  phyto: ["diatomCentric", "diatomPennate", "diatomChain", "dinoflagellate", "coccolithophore"],
-  zooForever: ["copepod", "arrowWorm", "jellyfish", "radiolarian", "foraminifera"],
-  larvae: ["crabLarva", "fishLarva", "starfishLarva", "urchinLarva", "nauplius"],
-  notPlankton: ["plasticFragment", "plasticFibre", "sandGrain", "bubble", "detritus"],
-  plastic: ["plasticFragment", "plasticFibre"]
+/*
+ * Handy lists, built from the groups above so that a new type joins them
+ * without further edits. PLANKTON_LISTS holds only the included types;
+ * PLANKTON_ALL_LISTS holds every type, for the staff tools.
+ */
+window.planktonLists = function (included) {
+  const keep = (t) => !included || included.includes(t);
+  const types = Object.keys(window.PLANKTON_TYPES).filter(keep);
+  const where = (fn) => types.filter((t) => fn(window.PLANKTON_TYPES[t]));
+  const L = {
+    phyto: where((i) => i.group === "phyto"),
+    zooForever: where((i) => i.group === "zoo" && i.stage !== "larva"),
+    larvae: where((i) => i.group === "zoo" && i.stage === "larva"),
+    notPlankton: where((i) => i.group === "none"),
+    plastic: where((i) => i.plastic)
+  };
+  L.zoo = L.zooForever.concat(L.larvae);
+  L.plankton = L.phyto.concat(L.zoo);
+  return L;
 };
-window.PLANKTON_LISTS.zoo = window.PLANKTON_LISTS.zooForever.concat(window.PLANKTON_LISTS.larvae);
-window.PLANKTON_LISTS.plankton = window.PLANKTON_LISTS.phyto.concat(window.PLANKTON_LISTS.zoo);
+window.PLANKTON_ALL_LISTS = window.planktonLists(null);
+window.PLANKTON_LISTS = window.planktonLists(window.PLANKTON_INCLUDED);

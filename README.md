@@ -44,7 +44,7 @@ activities/*.html        one page per activity (self-contained script at the bot
 css/style.css            shared look
 js/plankton-art.js       SVG drawings of every plankton type (made for this project)
 js/common.js             header + activity switcher, sample generator, click-to-mark, charts
-data/plankton-types.js   names, groups, sizes and facts for each type; optional photo
+data/plankton-types.js   names, groups, sizes and facts for each type; which types the activities use
 data/activities.js       list of activities (home page + switcher menu)
 data/photos.js           real photos shown beside the drawings in "Meet the plankton"
 data/scenes.js           real photo samples for "Too many to count" (empty for now)
@@ -57,6 +57,11 @@ tools/annotate.html      mark plankton on a real photo to make a counting answer
 Samples are drawn fresh each time, so the answer key (how many of each type
 there are, and where) is always known exactly. To add a new activity, copy one
 of the pages in `activities/` and add it to `data/activities.js`.
+
+The activities use only the plankton listed in `PLANKTON_INCLUDED` at the top
+of `data/plankton-types.js`. Change that list and every activity follows: each
+builds its samples, cards and questions from it, and an activity that can't work
+with the list (for example "Plankton or plastic?" with no plastic) is hidden.
 
 ## Images and licences
 

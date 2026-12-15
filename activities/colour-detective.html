@@ -46,13 +46,17 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   let scene, tagger;
   const isPhyto = (it) => PLANKTON_TYPES[it.type].group === "phyto";
+  const PHYTO = U.prefer(["diatomCentric", "diatomChain", "dinoflagellate", "diatomPennate"], PLANKTON_LISTS.phyto, 4);
+  const ZOO = U.prefer(["copepod", "radiolarian", "crabLarva", "nauplius", "fishLarva", "starfishLarva"], PLANKTON_LISTS.zoo, 6);
+  const glowers = PHYTO.map((t) => U.lname(t) + "s").join(", ").replace(/, ([^,]*)$/, " and $1");
   function start() {
     const rng = U.rng(U.newSeed());
     const mix = [];
-    for (let i = 0; i < 14 + Math.floor(rng() * 6); i++) mix.push({ type: U.pick(["diatomCentric", "diatomChain", "dinoflagellate", "diatomPennate"], rng), count: 1 });
-    for (let i = 0; i < 14 + Math.floor(rng() * 6); i++) mix.push({ type: U.pick(["copepod", "radiolarian", "crabLarva", "nauplius", "fishLarva", "starfishLarva"], rng), count: 1 });
+    for (let i = 0; i < 14 + Math.floor(rng() * 6); i++) mix.push({ type: U.pick(PHYTO, rng), count: 1 });
+    for (let i = 0; i < 14 + Math.floor(rng() * 6); i++) mix.push({ type: U.pick(ZOO, rng), count: 1 });
     scene = Scene.generate(mix, { width: 1200, height: 800, size: 78, tries: 80 });
     Scene.render(U.$("#bright"), scene);
     Scene.render(U.$("#fluor"), scene, { fluor: true });
@@ -72,7 +76,7 @@
     const r = tagger.check().glow;
     const ok = !r.missed && !r.wrong;
     U.say("#msg", (ok ? `Yes – all ${r.truth} glowing plankton found! &#127881;` : `You found <b>${r.correct}</b> of ${r.truth} glowing plankton.${r.wrong ? ` ${r.wrong} of your taps don't glow.` : ""}`) +
-      `<p style="margin-top:8px">The glowing ones are all <b>plant-like plankton</b> (diatoms and dinoflagellates). They glow because they contain <b>chlorophyll</b> – the green stuff plants use to catch sunlight.</p>`, ok ? "good" : "try");
+      `<p style="margin-top:8px">The glowing ones are all <b>plant-like plankton</b> (${glowers}). They glow because they contain <b>chlorophyll</b> – the green stuff plants use to catch sunlight.</p>`, ok ? "good" : "try");
   };
   U.$("#new").onclick = start;
   start();
