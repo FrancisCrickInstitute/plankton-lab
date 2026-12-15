@@ -35,7 +35,7 @@
 <main>
   <div class="panel">
     <h2>Meet the plankton</h2>
-    <p>Plankton are living things that drift in the sea. Some are like tiny plants and some are tiny animals. Meet four of them, and one thing that isn't plankton at all.</p>
+    <p>Plankton are living things that drift in the sea. Some are like tiny plants, some are tiny animals, and some are babies that will grow up into something else. Meet five of them, and one thing that isn't plankton at all.</p>
     <div class="row" id="viewRow">
       <span class="hint">Show:</span>
       <div class="seg" role="group" aria-label="What to show">
@@ -49,7 +49,7 @@
   <div id="kinds"></div>
   <div class="panel" style="margin-top:20px"><details class="teacher"><summary>For teachers</summary>
     <p>A reference page to look at before or after the other activities. Ask: what's the same and what's different between the drawing and the real photo? Why might a scientist draw something instead of photographing it?</p>
-    <p>Sizes are typical lengths, rounded, and compared with everyday things rather than given in micrometres (µm), which aren't taught at primary school. For reference: boat diatom about 90 µm, horned dinoflagellate 250 µm, grain of sand 500 µm, copepod 1.5 mm, little jellyfish 5 mm. Photos are openly licensed; who took each one is shown under it and in <code>images/CREDITS.md</code>.</p>
+    <p>Sizes are typical lengths, rounded, and compared with everyday things rather than given in micrometres (µm), which aren't taught at primary school. For reference: boat diatom about 90 µm, horned dinoflagellate 250 µm, grain of sand 500 µm, copepod 1.5 mm, little jellyfish 5 mm, bristle worm larva 200 µm (at 3 days old). Photos are openly licensed; who took each one is shown under it and in <code>images/CREDITS.md</code>.</p>
   </details></div>
 </main>
 <script src="../data/plankton-types.js"></script>
@@ -65,6 +65,8 @@
       blurb: "They make their own food from sunlight, like plants do." },
     { title: "Animal-like plankton", list: ["copepod", "jellyfish"],
       blurb: "They eat other plankton. These stay plankton all their lives." },
+    { title: "Plankton babies", list: ["bristleWormLarva"],
+      blurb: "These babies drift in the plankton, then grow up into something else." },
     { title: "Not plankton", list: ["sandGrain"],
       blurb: "Scientists see these on their microscope slides too. Don't be fooled!" }
   ];
@@ -76,7 +78,8 @@
     dinoflagellate: ["smaller than a grain of salt", "4 in a line make 1 mm: a quarter of a millimetre", "a tiny speck, if you look very hard"],
     sandGrain: ["about as big as a grain of sugar", "2 in a line make 1 mm: half a millimetre", "a tiny speck, if you look very hard"],
     copepod: ["about as big as a pinhead", "1 and a half mm long", "yes, but you need a microscope to see its legs"],
-    jellyfish: ["about as long as a grain of rice", "5 mm long: half a centimetre", "yes"]
+    jellyfish: ["about as long as a grain of rice", "5 mm long: half a centimetre", "yes"],
+    bristleWormLarva: ["smaller than a grain of salt", "5 in a line make 1 mm", "only with a microscope"]
   };
   // data/photos.js is optional: without it the page shows drawings only.
   const PHOTOS = window.PLANKTON_PHOTOS || {};
