@@ -299,14 +299,5 @@ window.PLANKTON_PHOTOS = {
       "source": "https://commons.wikimedia.org/wiki/File:Nurdles_dispertion_2.jpg",
       "note": "Plastic pellets on a beach"
     }
-  ],
-  "detritus": [
-    {
-      "src": "images/not-plankton/sand-detritus/chemine-hydrothermale-sous-une-pluie-de-neige-marine-ifremer-00401-51200.jpg",
-      "author": "null",
-      "licence": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Chemin%C3%A9e_hydrothermale_sous_une_pluie_de_neige_marine_(Ifremer_00401-51200).jpg",
-      "note": "Marine snow falling in the deep sea"
-    }
   ]
 };
