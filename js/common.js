@@ -352,6 +352,13 @@
     return c;
   };
 
+  /* While we choose what goes in. Delete this (and .dev-banner in style.css) for the final version. */
+  function buildDevBanner() {
+    document.body.prepend(U.el("div", { class: "dev-banner", role: "note" },
+      "<b>In development</b> – deciding on selection of plankton and activities, the final page will be a subset of this"));
+  }
+
   buildDefs();
   buildHeader();
+  buildDevBanner();
 })();
