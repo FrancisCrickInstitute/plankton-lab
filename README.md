@@ -50,6 +50,7 @@ data/photos.js           real photos shown beside the drawings in "Meet the plan
 data/scenes.js           real photo samples for "Too many to count" (empty for now)
 images/                  real photos, grouped; see images/README.md
 scripts/fetch_images.py  downloads openly licensed photos + writes credits
+tools/choose-plankton.html  every type with a drawing and a photo, to choose which to use (temporary)
 tools/gallery.html       every drawing and its variations (for checking)
 tools/annotate.html      mark plankton on a real photo to make a counting answer key
 ```
@@ -62,6 +63,7 @@ The activities use only the plankton listed in `PLANKTON_INCLUDED` at the top
 of `data/plankton-types.js`. Change that list and every activity follows: each
 builds its samples, cards and questions from it, and an activity that can't work
 with the list (for example "Plankton or plastic?" with no plastic) is hidden.
+`tools/choose-plankton.html` shows every type to pick from.
 
 ## Images and licences
 

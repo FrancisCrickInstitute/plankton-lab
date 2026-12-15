@@ -20,7 +20,7 @@
  * The plankton (and not-plankton) the activities use. Change this list to
  * change every activity: each one builds its samples, cards and questions from
  * it, and an activity that can't work with the list is hidden (see `needs` in
- * data/activities.js).
+ * data/activities.js). tools/choose-plankton.html shows every type to pick from.
  * Set it to null to use every type.
  */
 window.PLANKTON_INCLUDED = [
