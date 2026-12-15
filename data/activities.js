@@ -1,5 +1,7 @@
 /* The list of activities shown on the home page and in the switcher menu. */
 window.ACTIVITIES = [
+  { id: "meet-the-plankton", title: "Meet the plankton", icon: "jellyfish", skill: "Getting to know plankton",
+    years: "Y1–Y6", blurb: "See every kind of plankton in this lab, as a drawing and as a real photo." },
   { id: "too-many-to-count", title: "Too many to count!", icon: "copepod", skill: "Counting & estimating",
     years: "Y2–Y6", status: "main",
     blurb: "A sample with hundreds of plankton. Count a few squares, multiply up, and see how close you get." },

@@ -24,6 +24,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -37,10 +38,22 @@ OK_MIME = {"image/jpeg", "image/png", "image/tiff", "image/webp"}
 
 
 # ---------------------------------------------------------------- network
-def http_get(url, binary=False):
+def http_get(url, binary=False, retries=6):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read()
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            break
+        except urllib.error.HTTPError as ex:
+            # Wikimedia rate-limits bursts of requests: wait as asked, or back off.
+            if ex.code not in (429, 503) or attempt == retries:
+                raise
+            wait = ex.headers.get("Retry-After")
+            wait = int(wait) if wait and wait.isdigit() else 5 * 2 ** attempt
+            print(f"  (server busy, waiting {wait}s)")
+            time.sleep(min(wait, 120))
+    time.sleep(1)  # be polite to the servers
     return data if binary else data.decode("utf-8")
 
 
@@ -157,7 +170,6 @@ def download(url, dest):
     data = http_get(url, binary=True)
     with open(dest, "wb") as f:
         f.write(data)
-    time.sleep(0.3)  # be polite to the servers
     return "saved"
 
 
