@@ -51,7 +51,7 @@
   const isPhyto = (it) => PLANKTON_TYPES[it.type].group === "phyto";
   const PHYTO = U.prefer(["diatomCentric", "diatomChain", "dinoflagellate", "diatomPennate"], PLANKTON_LISTS.phyto, 4);
   const ZOO = U.prefer(["copepod", "radiolarian", "crabLarva", "nauplius", "fishLarva", "starfishLarva"], PLANKTON_LISTS.zoo, 6);
-  const glowers = PHYTO.map((t) => U.lname(t) + "s").join(", ").replace(/, ([^,]*)$/, " and $1");
+  const glowers = PHYTO.map(U.lnames).join(", ").replace(/, ([^,]*)$/, " and $1");
   function start() {
     const rng = U.rng(U.newSeed());
     const mix = [];

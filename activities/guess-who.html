@@ -92,7 +92,7 @@
   function show() {
     U.$("#path").innerHTML = path.map((p) => `<div>${p[0]} <b>${p[1] === "yes" ? "Yes" : "No"}</b></div>`).join("");
     if (typeof node === "string") {
-      U.$("#q").textContent = `The key says: it's a ${U.lname(node)}!`;
+      U.$("#q").innerHTML = `The key says: it's a ${U.lname(node)}!${U.fullName(node)}`;
       U.$("#yes").disabled = U.$("#no").disabled = true;
       if (node === mystery) {
         U.say("#msg", `Correct! &#127881; <p class="fact" style="margin-top:8px">${PLANKTON_TYPES[node].fact}</p><button class="btn" onclick="document.getElementById('new').click()">Next mystery</button>`, "good");

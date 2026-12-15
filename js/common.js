@@ -33,6 +33,10 @@
     name: (type) => (PLANKTON_TYPES[type] || {}).name || type,
     /** The name mid-sentence: "bristle worm larva (Platynereis)". */
     lname: (type) => { const n = U.name(type); return n.charAt(0).toLowerCase() + n.slice(1); },
+    /** More than one: "boat diatoms", but "horned plankton". */
+    lnames: (type) => { const n = U.lname(type); return /plankton$/.test(n) ? n : n + "s"; },
+    /** A small "Full name: …" note, or "" if the type has no other name. */
+    fullName: (type) => { const f = U.info(type).fullName; return f ? `<span class="full-name">Full name: ${f.toLowerCase()}</span>` : ""; },
     /** Types from `preferred` that are in `pool`, topped up from the rest of `pool`, at most n. */
     prefer(preferred, pool, n = Infinity) {
       return preferred.filter((t) => pool.includes(t)).concat(pool.filter((t) => !preferred.includes(t))).slice(0, n);

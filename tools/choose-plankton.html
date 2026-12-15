@@ -59,7 +59,7 @@
         `<div class="frame none">No real photo yet</div>`;
       const credit = photo ? `Photo: ${photo.author} · <a href="${photo.source}" target="_blank" rel="noopener">${photo.licence}</a>` : "";
       const more = (PHOTOS[t] || []).length > 1 ? ` (${PHOTOS[t].length} photos in Meet the plankton)` : "";
-      c.innerHTML = `<label><input type="checkbox" value="${t}">${info.name}</label>
+      c.innerHTML = `<label><input type="checkbox" value="${t}"><span>${info.name}${U.fullName(t)}</span></label>
         <div class="pics"><div class="frame">${PlanktonArt.icon(t, { drawingOnly: true })}</div>${pic}</div>
         <small>About ${um(info.sizeUm)} · <code>${t}</code>${info.adult ? ` · grows into a ${U.lname(info.adult)}` : ""}${more}</small>
         <small>${credit}</small>`;

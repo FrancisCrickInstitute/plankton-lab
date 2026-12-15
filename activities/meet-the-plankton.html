@@ -124,7 +124,7 @@
   function card(t) {
     const info = U.info(t);
     const c = U.el("article", { class: "pk", "data-type": t });
-    c.appendChild(U.el("h3", {}, info.name));
+    c.appendChild(U.el("h3", {}, info.name + U.fullName(t)));
     const pics = U.el("div", { class: "pics" });
     pics.appendChild(drawingFigure(t));
     pics.appendChild(photoFigure(t) || U.el("figure", { class: "pic none" },

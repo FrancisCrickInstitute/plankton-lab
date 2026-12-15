@@ -162,6 +162,7 @@ img.pk-photo { object-fit: cover; border-radius: 10px; }
 }
 .act:hover { border-color: var(--sea); }
 .act.main { border-color: var(--sun); }
+.full-name { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
 .act.off { position: relative; overflow: hidden; background: #f4f4f4; }
 .act.off > :not(.off-banner) { opacity: 0.4; }
 .act .off-banner {

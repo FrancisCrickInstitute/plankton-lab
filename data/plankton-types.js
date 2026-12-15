@@ -6,6 +6,7 @@
  * relative to the repo root, e.g. "images/zooplankton/copepods/copepod-01.jpg",
  * and record its licence in images/CREDITS.md.
  *
+ * fullName: the scientific-sounding name, shown as a small note when `name` is simpler
  * group:   "phyto"  = plant-like plankton (makes its own food with sunlight)
  *          "zoo"    = animal-like plankton
  *          "none"   = not plankton / not alive
@@ -45,8 +46,8 @@ window.PLANKTON_TYPES = {
     photo: null
   },
   dinoflagellate: {
-    name: "Horned dinoflagellate", group: "phyto", stage: "forever", sizeUm: 250, scene: 0.7,
-    fact: "Dinoflagellates spin through the water with two tiny whips. Some glow blue at night!",
+    name: "Horned plankton", fullName: "Horned dinoflagellate", group: "phyto", stage: "forever", sizeUm: 250, scene: 0.7,
+    fact: "Horned plankton spin through the water with two tiny whips. Some of their relatives glow blue at night!",
     photo: null
   },
   coccolithophore: {

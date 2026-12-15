@@ -62,7 +62,7 @@ window.PLANKTON_PHOTOS = {
       "author": "e_ella",
       "licence": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Blue_Tears_in_the_Matsu_Islands.jpg",
-      "note": "Glowing dinoflagellates light up the sea at night"
+      "note": "Some of their relatives make the sea glow at night"
     }
   ],
   "copepod": [
