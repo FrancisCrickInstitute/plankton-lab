@@ -15,7 +15,7 @@ system font).
 
 | | Activity | Skill |
 |---|---|---|
-| | [Meet the plankton](activities/meet-the-plankton.html) | Getting to know plankton (drawings beside real photos) |
+| | [Meet the plankton](activities/meet-the-plankton.html) | Getting to know plankton (five types: drawings beside real photos, sizes) |
 | ⭐ | [Too many to count!](activities/too-many-to-count.html) | Counting & estimating (sub-sampling) |
 | | [Plankton spotter](activities/spotter-grid.html) | Counting |
 | | [Count by type](activities/count-by-type.html) | Counting with a key, charts |
