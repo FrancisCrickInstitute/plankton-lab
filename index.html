@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plankton lab</title>
   <meta name="claude:search" content="A set of 13 browser activities about plankton for primary school children. Children count plankton in microscope samples, sort and classify them with keys, measure them with a scale bar, and build food chains. Bright ocean-coloured pages with hand-drawn plankton illustrations.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=c5994076">
 </head>
 <body data-root="">
   <section class="hero">
@@ -19,10 +19,10 @@
   </section>
   <main id="list"></main>
 
-  <script src="data/plankton-types.js"></script>
-  <script src="data/activities.js"></script>
-  <script src="js/plankton-art.js"></script>
-  <script src="js/common.js"></script>
+  <script src="data/plankton-types.js?v=b3adc6b9"></script>
+  <script src="data/activities.js?v=2e9a99b9"></script>
+  <script src="js/plankton-art.js?v=7229ecbe"></script>
+  <script src="js/common.js?v=15c41330"></script>
   <script>
     U.prefer(["copepod", "diatomChain", "crabLarva"], PLANKTON_LISTS.plankton, 3).forEach((t) => {
       document.getElementById("heroArt").insertAdjacentHTML("beforeend", PlanktonArt.icon(t, { drawingOnly: true }));

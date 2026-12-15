@@ -1,0 +1,18 @@
+# Fails if a page links to a .js or .css file with an out-of-date version
+# stamp, so visitors never get a new page with an old script.
+name: Version stamps
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/version_assets.py --check
