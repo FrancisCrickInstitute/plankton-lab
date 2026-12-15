@@ -2,6 +2,8 @@
   "_about": "Image sources for the plankton activities. Run scripts/fetch_images.py to download them into the folders below with licence details. 'commons' = one Wikimedia Commons file; 'commons_category' = up to 'limit' files from a Commons category (only openly licensed files are kept); 'url' = a direct download whose licence is recorded here; 'manual' = download by hand from the page. Licences of Commons files are read from Commons itself at download time.",
   "groups": {
     "phytoplankton/diatoms": [
+      { "commons": "File:Coscinodiscus radiatus.jpg" },
+      { "commons": "File:Coscinodiscus excentricus.jpeg" },
       { "commons": "File:Diatoms through the microscope.jpg", "note": "NOAA, public domain. Credit: Prof. Gordon T. Taylor, Stony Brook University" },
       { "commons_category": "Category:Diatoms", "limit": 12 },
       { "commons_category": "Category:Chaetoceros", "limit": 6, "note": "chain diatoms" }
@@ -12,6 +14,9 @@
       { "commons_category": "Category:Noctiluca scintillans", "limit": 6 }
     ],
     "phytoplankton/coccolithophores": [
+      { "commons": "File:Emiliania huxleyi coccolithophore (PLoS).png" },
+      { "commons": "File:Gephyrocapsa oceanica.jpg" },
+      { "commons": "File:9Calcidiscus leptoporus, diploid, SEM, showing coccoliths.tif" },
       { "commons_category": "Category:Coccolithophores", "limit": 8 },
       { "commons_category": "Category:Emiliania huxleyi", "limit": 6 }
     ],
@@ -48,6 +53,9 @@
       { "commons_category": "Category:Ichthyoplankton", "limit": 8 }
     ],
     "larvae/starfish-urchin": [
+      { "commons": "File:Psammechinus miliaris (Gmelin, 1778), early pluteus ventral view, length 500 mu Helgoland 5.JPEG" },
+      { "commons": "File:Echinocardium cordatum (Pennant, 1777) early pluteus width ca.JPEG" },
+      { "commons": "File:Echinopluteus larva.jpg" },
       { "commons_category": "Category:Bipinnaria", "limit": 6 },
       { "commons_category": "Category:Pluteus larvae", "limit": 6 },
       { "commons_category": "Category:Echinoderm larvae", "limit": 8 }
@@ -64,15 +72,24 @@
       { "commons_category": "Category:Echinus esculentus", "limit": 4, "note": "edible sea urchin" }
     ],
     "not-plankton/microplastics": [
+      { "commons": "File:Microfibre Pollair microplastique filtre machine a laver.webp" },
+      { "commons": "File:Fibre butt cigarette Y mégot Nitschke T et al 2023.png" },
       { "commons": "File:Microplastics in sediments.jpg" },
       { "commons_category": "Category:Microplastics", "limit": 10 },
       { "manual": "https://www.usgs.gov/media/images/microscope-image-microplastic-fragments", "title": "Microscope image of microplastic fragments", "licence": "Public domain (USGS)" }
     ],
     "not-plankton/sand-detritus": [
+      { "commons": "File:Песчинки-1. Желтый строительный песок.jpg" },
+      { "commons": "File:Sand Australia Gold Coast.jpg" },
+      { "commons": "File:Sand under electron microscope.jpg" },
+      { "commons": "File:Marine snow.jpg" },
+      { "commons": "File:Marinesnow-splash.jpg" },
       { "commons_category": "Category:Sand under microscope", "limit": 6 },
       { "commons_category": "Category:Marine snow", "limit": 4 }
     ],
     "not-plankton/bubbles": [
+      { "commons": "File:Micrograph of air bubbles suspended within a sample of human saliva.jpg" },
+      { "commons": "File:Air bubble in the water.jpg" },
       { "commons_category": "Category:Air bubbles", "limit": 4, "note": "pick ones that look like a microscope slide" }
     ],
     "scenes": [
