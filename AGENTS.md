@@ -29,10 +29,14 @@ agents alike. What the project is and how it's laid out is in the
 
 There are no automated tests. Before opening a pull request:
 
-1. Open `index.html` from disk (not a server) and go to every page you changed.
-2. Check the browser console shows no errors.
-3. Try it at tablet size and with a mouse.
-4. If you changed a drawing, look at it in `tools/gallery.html`.
+1. If you changed any `.js` or `.css` file, run
+   `python3 scripts/version_assets.py`. It updates the `?v=` stamp on every
+   link to that file, so browsers fetch the new copy instead of an old one they
+   saved. A check on each pull request fails if you forget.
+2. Open `index.html` from disk (not a server) and go to every page you changed.
+3. Check the browser console shows no errors.
+4. Try it at tablet size and with a mouse.
+5. If you changed a drawing, look at it in `tools/gallery.html`.
 
 Say in the pull request what you checked and in which browser.
 
