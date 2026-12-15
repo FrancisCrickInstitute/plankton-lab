@@ -39,19 +39,24 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   let level = "easy", tagger, scene, timer, t0;
-  U.$("#ex1").innerHTML = PlanktonArt.icon("plasticFragment", { cls: "pen-icon" });
-  U.$("#ex2").innerHTML = PlanktonArt.icon("plasticFibre", { cls: "pen-icon", variant: 1 });
+  const PLASTIC = PLANKTON_LISTS.plastic;
+  const PLANK = U.prefer(["copepod", "diatomChain", "dinoflagellate", "radiolarian", "crabLarva", "fishLarva", "arrowWorm", "diatomCentric"], PLANKTON_LISTS.plankton, 8);
+  const TRICKS = U.prefer(["sandGrain", "detritus"], PLANKTON_LISTS.notPlankton.filter((t) => !PLASTIC.includes(t)), 2);
+  [["#ex1", "plasticFragment", 0], ["#ex2", "plasticFibre", 1]].forEach(([id, t, v]) => {
+    if (PLASTIC.includes(t)) U.$(id).innerHTML = PlanktonArt.icon(t, { cls: "pen-icon", variant: v });
+    else U.$(id).parentElement.classList.add("hidden");
+  });
   const isPlastic = (it) => PLANKTON_LISTS.plastic.includes(it.type);
 
   function start() {
     const rng = U.rng(U.newSeed());
     const hard = level === "hard";
     const mix = [];
-    const plank = ["copepod", "diatomChain", "dinoflagellate", "radiolarian", "crabLarva", "fishLarva", "arrowWorm", "diatomCentric"];
-    for (let i = 0; i < (hard ? 70 : 28); i++) mix.push({ type: U.pick(plank, rng), count: 1 });
-    mix.push({ type: "plasticFragment", count: hard ? 7 : 4 }, { type: "plasticFibre", count: hard ? 5 : 3 });
-    if (hard) mix.push({ type: "sandGrain", count: 6 }, { type: "detritus", count: 6 });
+    for (let i = 0; i < (hard ? 70 : 28); i++) mix.push({ type: U.pick(PLANK, rng), count: 1 });
+    PLASTIC.forEach((t) => mix.push({ type: t, count: Math.round((hard ? 12 : 7) / PLASTIC.length) }));
+    if (hard) TRICKS.forEach((t) => mix.push({ type: t, count: 6 }));
     scene = Scene.generate(mix, { width: 1200, height: 800, size: hard ? 55 : 80, tries: 60 });
     U.$("#stage").innerHTML = `<svg></svg>`;
     const svg = U.$("#stage svg");
@@ -73,7 +78,7 @@
     const ok = r.missed === 0 && r.wrong === 0;
     U.say("#msg", (ok ? `You found all ${r.truth} in ${U.$("#time").textContent} seconds! &#127881;` :
       `You found <b>${r.correct}</b> of ${r.truth}.${r.wrong ? ` ${r.wrong} of your taps were not plastic.` : ""} Dashed circles show the ones you missed.`) +
-      `<p class="fact" style="margin-top:10px">${PLANKTON_TYPES.plasticFibre.fact}</p>`, ok ? "good" : "try");
+      `<p class="fact" style="margin-top:10px">${PLANKTON_TYPES[U.prefer(["plasticFibre"], PLASTIC, 1)[0]].fact}</p>`, ok ? "good" : "try");
   };
   U.$$("#level button").forEach((b) => b.onclick = () => { U.$$("#level button").forEach((x) => x.classList.toggle("on", x === b)); level = b.dataset.v; start(); });
   U.$("#new").onclick = start;

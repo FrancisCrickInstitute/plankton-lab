@@ -45,20 +45,29 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   const L = PLANKTON_LISTS;
   const MODES = {
     own: { a: "", b: "", intro: "Make up your own two groups! Type a name on each hoop, then sort the plankton. Can a partner guess your rule?",
-      cards: ["copepod", "diatomCentric", "crabLarva", "dinoflagellate", "jellyfish", "radiolarian", "fishLarva", "diatomChain", "starfishLarva", "arrowWorm"] },
+      cards: U.prefer(["copepod", "diatomCentric", "crabLarva", "dinoflagellate", "jellyfish", "radiolarian", "fishLarva", "diatomChain", "starfishLarva", "arrowWorm"], L.plankton, 10) },
     phyto: { a: "Plant-like (make their own food)", b: "Animal-like (eat other things)", intro: "Plant-like plankton use sunlight to make food. Animal-like plankton have to eat.",
-      cards: ["diatomCentric", "diatomPennate", "diatomChain", "dinoflagellate", "coccolithophore", "copepod", "crabLarva", "jellyfish", "fishLarva", "arrowWorm"],
+      cards: U.prefer(["diatomCentric", "diatomPennate", "diatomChain", "dinoflagellate", "coccolithophore"], L.phyto, 5)
+        .concat(U.prefer(["copepod", "crabLarva", "jellyfish", "fishLarva", "arrowWorm"], L.zoo, 5)),
       answer: (t) => (PLANKTON_TYPES[t].group === "phyto" ? "a" : "b") },
     stage: { a: "Babies (will grow up and leave)", b: "Plankton all their lives", intro: "Some plankton are babies of bigger sea animals. Others stay plankton forever.",
-      cards: ["crabLarva", "fishLarva", "starfishLarva", "urchinLarva", "copepod", "jellyfish", "arrowWorm", "radiolarian", "diatomCentric"],
+      cards: U.prefer(["crabLarva", "fishLarva", "starfishLarva", "urchinLarva"], L.larvae, 4)
+        .concat(U.prefer(["copepod", "jellyfish", "arrowWorm", "radiolarian", "diatomCentric"], L.zooForever.concat(L.phyto), 5)),
       answer: (t) => (PLANKTON_TYPES[t].stage === "larva" ? "a" : "b") },
     alive: { a: "Alive", b: "Not alive", intro: "Scientists have to spot what's alive and what isn't.",
-      cards: ["copepod", "diatomChain", "bubble", "sandGrain", "plasticFibre", "plasticFragment", "radiolarian", "detritus", "crabLarva", "dinoflagellate"],
+      cards: U.prefer(["bubble", "sandGrain", "plasticFibre", "plasticFragment", "detritus"], L.notPlankton, 5)
+        .concat(U.prefer(["copepod", "diatomChain", "radiolarian", "crabLarva", "dinoflagellate"], L.plankton, 5)),
       answer: (t) => (PLANKTON_TYPES[t].group === "none" ? "b" : "a") }
   };
+  // Hide a way of sorting if the included types would all go in one hoop.
+  Object.keys(MODES).forEach((k) => {
+    const m = MODES[k];
+    if (m.answer && new Set(m.cards.map(m.answer)).size < 2) U.$(`#mode button[data-v="${k}"]`).classList.add("hidden");
+  });
   let mode = "own", selected = null;
 
   function start() {

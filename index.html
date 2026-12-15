@@ -24,7 +24,7 @@
   <script src="js/plankton-art.js"></script>
   <script src="js/common.js"></script>
   <script>
-    ["copepod", "diatomChain", "crabLarva"].forEach((t) => {
+    U.prefer(["copepod", "diatomChain", "crabLarva"], PLANKTON_LISTS.plankton, 3).forEach((t) => {
       document.getElementById("heroArt").insertAdjacentHTML("beforeend", PlanktonArt.icon(t, { drawingOnly: true }));
     });
     const groups = [];
@@ -34,9 +34,12 @@
       const sec = U.el("section", { class: "skill-group" }, `<h2>${g}</h2>`);
       const grid = U.el("div", { class: "act-grid" });
       ACTIVITIES.filter((a) => a.skill === g).forEach((a) => {
+        // Activities the included plankton can't support stay listed, marked as off.
+        const ready = U.activityReady(a);
         grid.insertAdjacentHTML("beforeend",
-          `<a class="act ${a.status === "main" ? "main" : ""}" href="activities/${a.id}.html">
-             ${PlanktonArt.icon(a.icon, { drawingOnly: true })}
+          `<a class="act ${a.status === "main" ? "main" : ""}${ready ? "" : " off"}" href="activities/${a.id}.html"${ready ? "" : ` title="Needs ${a.needsText}"`}>
+             ${ready ? "" : '<span class="off-banner">Requires different selection of plankton</span>'}
+             ${PlanktonArt.icon(ready ? U.activityIcon(a) : a.icon, { drawingOnly: true })}
              <div><h3>${a.title}</h3><p>${a.blurb}</p>
              <span class="tag">${a.years}</span>${a.status === "main" ? ' <span class="tag star">Start here</span>' : ""}</div>
            </a>`);
@@ -44,7 +47,7 @@
       sec.appendChild(grid);
       list.appendChild(sec);
     });
-    list.insertAdjacentHTML("beforeend", `<p class="hint" style="margin-top:30px">Prototype for testing ideas. Plankton drawings are made for this project; see <code>images/CREDITS.md</code> for any photos used. Tools for staff: <a href="tools/gallery.html">drawing gallery</a> · <a href="tools/annotate.html">mark up a photo</a></p>`);
+    list.insertAdjacentHTML("beforeend", `<p class="hint" style="margin-top:30px">Prototype for testing ideas. Plankton drawings are made for this project; see <code>images/CREDITS.md</code> for any photos used. Tools for staff: <a href="tools/choose-plankton.html">choose the plankton</a> · <a href="tools/gallery.html">drawing gallery</a> · <a href="tools/annotate.html">mark up a photo</a></p>`);
   </script>
 </body>
 </html>

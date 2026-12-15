@@ -45,11 +45,14 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
-  const KEY = {
+  if (!U.ready()) return;
+  // A new plankton type needs a question here too, or it won't be in the game.
+  const FULL_KEY = {
     q: "Can you see eyes, legs or a tail?",
     yes: { q: "Does it have very long feelers (antennae) at the front?", yes: "copepod",
-      no: { q: "Does it have a long spike sticking out of its back?", yes: "crabLarva",
-        no: { q: "Is it long and thin?", yes: { q: "Can you see a big dark eye?", yes: "fishLarva", no: "arrowWorm" }, no: "nauplius" } } },
+      no: { q: "Does it have bunches of bristles along its sides?", yes: "bristleWormLarva",
+        no: { q: "Does it have a long spike sticking out of its back?", yes: "crabLarva",
+          no: { q: "Is it long and thin?", yes: { q: "Can you see a big dark eye?", yes: "fishLarva", no: "arrowWorm" }, no: "nauplius" } } } },
     no: { q: "Is it made of a chain of little boxes?", yes: "diatomChain",
       no: { q: "Is it covered in long thin spikes all the way round?", yes: "radiolarian",
         no: { q: "Does it have long horns?", yes: "dinoflagellate",
@@ -60,6 +63,13 @@
                   no: { q: "Is it covered with little white plates?", yes: "coccolithophore",
                     no: { q: "Is it a round disc with lines like the spokes of a wheel?", yes: "diatomCentric", no: "starfishLarva" } } } } } } } } }
   };
+  // Leave out the types that aren't included, and any question that no longer splits them.
+  const prune = (n) => {
+    if (typeof n === "string") return PLANKTON_LISTS.plankton.includes(n) ? n : null;
+    const yes = prune(n.yes), no = prune(n.no);
+    return yes && no ? { q: n.q, yes, no } : yes || no;
+  };
+  const KEY = prune(FULL_KEY);
   const leaves = [];
   (function walk(n) { if (typeof n === "string") leaves.push(n); else { walk(n.yes); walk(n.no); } })(KEY);
 
@@ -82,7 +92,7 @@
   function show() {
     U.$("#path").innerHTML = path.map((p) => `<div>${p[0]} <b>${p[1] === "yes" ? "Yes" : "No"}</b></div>`).join("");
     if (typeof node === "string") {
-      U.$("#q").textContent = `The key says: it's a ${U.name(node).toLowerCase()}!`;
+      U.$("#q").innerHTML = `The key says: it's a ${U.lname(node)}!${U.fullName(node)}`;
       U.$("#yes").disabled = U.$("#no").disabled = true;
       if (node === mystery) {
         U.say("#msg", `Correct! &#127881; <p class="fact" style="margin-top:8px">${PLANKTON_TYPES[node].fact}</p><button class="btn" onclick="document.getElementById('new').click()">Next mystery</button>`, "good");

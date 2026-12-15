@@ -43,7 +43,8 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
-  const SPECIMENS = ["diatomCentric", "radiolarian", "dinoflagellate", "urchinLarva", "starfishLarva", "copepod", "crabLarva", "fishLarva"];
+  if (!U.ready()) return;
+  const SPECIMENS = U.prefer(["diatomCentric", "radiolarian", "dinoflagellate", "urchinLarva", "starfishLarva", "copepod", "crabLarva", "fishLarva"], PLANKTON_LISTS.plankton, 8);
   const NICE = [10, 20, 50, 100, 200, 250, 500, 1000, 2000, 5000];
   const svg = U.$("#m");
   const queue = U.shuffle(SPECIMENS);

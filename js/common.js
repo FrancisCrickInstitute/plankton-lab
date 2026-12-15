@@ -31,6 +31,41 @@
     },
     pick: (arr, rng = Math.random) => arr[Math.floor(rng() * arr.length)],
     name: (type) => (PLANKTON_TYPES[type] || {}).name || type,
+    /** The name mid-sentence: "bristle worm larva (Platynereis)". */
+    lname: (type) => { const n = U.name(type); return n.charAt(0).toLowerCase() + n.slice(1); },
+    /** More than one: "boat diatoms", but "horned plankton". */
+    lnames: (type) => { const n = U.lname(type); return /plankton$/.test(n) ? n : n + "s"; },
+    /** A small "Full name: …" note, or "" if the type has no other name. */
+    fullName: (type) => { const f = U.info(type).fullName; return f ? `<span class="full-name">Full name: ${f.toLowerCase()}</span>` : ""; },
+    /** Types from `preferred` that are in `pool`, topped up from the rest of `pool`, at most n. */
+    prefer(preferred, pool, n = Infinity) {
+      return preferred.filter((t) => pool.includes(t)).concat(pool.filter((t) => !preferred.includes(t))).slice(0, n);
+    },
+    /** Whether an activity can run with the given lists (default: the included types). */
+    activityReady(act, lists = PLANKTON_LISTS) {
+      return !act || !act.needs || !!act.needs(lists);
+    },
+    /** An activity's home-page icon: its own if that type is included, otherwise an included one. */
+    activityIcon(act) {
+      const all = PLANKTON_ALL_LISTS.plankton.concat(PLANKTON_ALL_LISTS.notPlankton);
+      const mine = PLANKTON_LISTS.plankton.concat(PLANKTON_LISTS.notPlankton);
+      if (!all.includes(act.icon) || mine.includes(act.icon) || !PLANKTON_LISTS.plankton.length) return act.icon;
+      const pool = PLANKTON_LISTS.plankton;
+      return pool[PlanktonArt.hash(act.id) % pool.length];
+    },
+    /**
+     * Call first in an activity's script. If the included types can't support
+     * this activity, shows a note instead and returns false.
+     */
+    ready() {
+      const act = ACTIVITIES.find((a) => a.id === document.body.dataset.activity);
+      if (U.activityReady(act)) return true;
+      U.$("main").innerHTML = `<div class="panel"><h2>This activity is switched off</h2>
+        <p>It needs ${act.needsText}, and the plankton chosen for this site don't include enough.</p>
+        <p class="hint">Staff: change <code>PLANKTON_INCLUDED</code> in <code>data/plankton-types.js</code> to switch it back on.</p>
+        <p><a class="btn" href="${ROOT}index.html">See all activities</a></p></div>`;
+      return false;
+    },
     info: (type) => PLANKTON_TYPES[type] || {},
     store: {
       get(k, d) { try { const v = localStorage.getItem("plankton:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -59,7 +94,7 @@
     const bar = U.el("header", { class: "topbar" });
     bar.appendChild(U.el("a", { class: "home", href: ROOT + "index.html" }, "&#8962; All activities"));
     const sel = U.el("select", { "aria-label": "Switch activity" });
-    ACTIVITIES.forEach((a) => {
+    ACTIVITIES.filter((a) => a.id === current || U.activityReady(a)).forEach((a) => {
       const o = U.el("option", { value: a.id }, a.title);
       if (a.id === current) o.selected = true;
       sel.appendChild(o);

@@ -40,14 +40,19 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
+  if (!U.ready()) return;
   const MONTHS = [
     { id: "jan", label: "January", phyto: [4, 7], zoo: [3, 6], note: "Cold, dark winter" },
     { id: "apr", label: "April", phyto: [24, 32], zoo: [5, 8], note: "Spring – days getting longer" },
     { id: "jul", label: "July", phyto: [8, 12], zoo: [18, 24], note: "Summer" }
   ];
+  const PHYTO = U.prefer(["diatomCentric", "diatomPennate", "diatomChain", "dinoflagellate"], PLANKTON_LISTS.phyto, 4);
+  const ZOO = U.prefer(["copepod", "nauplius", "crabLarva", "fishLarva", "starfishLarva"], PLANKTON_LISTS.zoo, 5);
+  // Copepods are the commonest animals, so pick them twice as often.
+  if (ZOO.includes("copepod")) ZOO.push("copepod");
   const PENS = [
-    { id: "phyto", label: "Plant-like", color: "#009e73", icon: "diatomCentric", match: (it) => PLANKTON_TYPES[it.type].group === "phyto" },
-    { id: "zoo", label: "Animal-like", color: "#cc79a7", icon: "copepod", match: (it) => PLANKTON_TYPES[it.type].group === "zoo" }
+    { id: "phyto", label: "Plant-like", color: "#009e73", icon: PHYTO[0], match: (it) => PLANKTON_TYPES[it.type].group === "phyto" },
+    { id: "zoo", label: "Animal-like", color: "#cc79a7", icon: ZOO[0], match: (it) => PLANKTON_TYPES[it.type].group === "zoo" }
   ];
   let state = {}, current = "jan";
 
@@ -59,8 +64,8 @@
       const n = (r) => Math.round(r[0] + rng() * (r[1] - r[0]));
       const np = n(m.phyto), nz = n(m.zoo);
       const mix = [];
-      for (let i = 0; i < np; i++) mix.push({ type: U.pick(PLANKTON_LISTS.phyto.slice(0, 4), rng), count: 1 });
-      for (let i = 0; i < nz; i++) mix.push({ type: U.pick(["copepod", "copepod", "nauplius", "crabLarva", "fishLarva", "starfishLarva"], rng), count: 1 });
+      for (let i = 0; i < np; i++) mix.push({ type: U.pick(PHYTO, rng), count: 1 });
+      for (let i = 0; i < nz; i++) mix.push({ type: U.pick(ZOO, rng), count: 1 });
       const scene = Scene.generate(mix, { width: 1200, height: 800, size: 72, tries: 80 });
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       stages.appendChild(svg);

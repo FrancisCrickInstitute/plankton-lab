@@ -34,8 +34,15 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
-  const PAIRS = { crabLarva: "crab", fishLarva: "fish", starfishLarva: "starfish", urchinLarva: "urchin", nauplius: "copepodAdult" };
-  const COLORS = ["#0072b2", "#e69f00", "#009e73", "#cc79a7", "#d55e00"];
+  if (!U.ready()) return;
+  // Each included larva and the grown-up it becomes. A nauplius grows into a
+  // copepod, which has its own grown-up card so it isn't confused with the plankton one.
+  const PAIRS = {};
+  PLANKTON_LISTS.larvae.forEach((t) => {
+    const a = PLANKTON_TYPES[t].adult;
+    if (a) PAIRS[t] = a === "copepod" ? "copepodAdult" : a;
+  });
+  const COLORS = ["#0072b2", "#e69f00", "#009e73", "#cc79a7", "#d55e00", "#56b4e9", "#000000"];
   let sel = null, matched = 0;
   function start() {
     sel = null; matched = 0; U.$("#msg").innerHTML = "";
@@ -56,11 +63,11 @@
     if (!sel || adult.classList.contains("right")) { if (!sel) U.say("#msg", "Tap a baby first!", "info"); return; }
     const baby = sel.dataset.type;
     if (PAIRS[baby] === adult.dataset.type) {
-      const col = COLORS[matched++];
+      const col = COLORS[matched++ % COLORS.length];
       [sel, adult].forEach((c) => { c.classList.remove("selected"); c.classList.add("right"); c.insertAdjacentHTML("beforeend", `<span class="pair-badge" style="background:${col}">${matched}</span>`); });
       sel = null;
       const twist = baby === "nauplius" ? " <b>Twist:</b> copepods grow up but stay in the plankton forever!" : "";
-      U.say("#msg", (matched === 5 ? "All matched! &#127881; " : "Yes! ") + PLANKTON_TYPES[baby].fact + twist, "good");
+      U.say("#msg", (matched === Object.keys(PAIRS).length ? "All matched! &#127881; " : "Yes! ") + PLANKTON_TYPES[baby].fact + twist, "good");
     } else {
       adult.classList.add("wrong");
       setTimeout(() => adult.classList.remove("wrong"), 400);

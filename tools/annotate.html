@@ -46,7 +46,7 @@
     const COLORS = ["#ffd23f", "#06d6a0", "#ef476f", "#118ab2", "#f78c6b", "#c77dff"];
     const svg = U.$("#ann");
     let img = null, items = [];
-    const types = ["plankton"].concat(PLANKTON_LISTS.plankton, ["other"]);
+    const types = ["plankton"].concat(PLANKTON_ALL_LISTS.plankton, ["other"]);
     U.$("#type").innerHTML = types.map((t) => `<option value="${t}">${t === "plankton" ? "Plankton (any kind)" : t === "other" ? "Not plankton (sand, bubble, plastic…)" : U.name(t)}</option>`).join("");
     const color = (t) => COLORS[types.indexOf(t) % COLORS.length];
 

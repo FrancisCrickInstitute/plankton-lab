@@ -38,9 +38,13 @@
 <script src="../js/common.js"></script>
 <script>
 (function () {
-  const ANSWER = [["diatomCentric"], ["copepod"], ["fish"], ["puffin", "seal"]];
-  const ROLES = ["Producer – makes food from sunlight", "Eats the diatom", "Predator", "Top predator"];
-  const CARDS = ["diatomCentric", "copepod", "fish", "puffin", "seal", "plasticFibre"];
+  if (!U.ready()) return;
+  const producer = U.prefer(["diatomCentric", "diatomPennate", "diatomChain"], PLANKTON_LISTS.phyto, 1)[0];
+  const ANSWER = [[producer], ["copepod"], ["fish"], ["puffin", "seal"]];
+  const ROLES = ["Producer – makes food from sunlight", "Eats plant-like plankton", "Predator", "Top predator"];
+  // Something that isn't food, to talk about, if one is included.
+  const decoy = U.prefer(["plasticFibre", "plasticFragment"], PLANKTON_LISTS.notPlankton, 1)[0];
+  const CARDS = [producer, "copepod", "fish", "puffin", "seal"].concat(decoy ? [decoy] : []);
   let sel = null, slots;
   function start() {
     sel = null; slots = [null, null, null, null];
@@ -75,9 +79,10 @@
       const role = s.querySelector(".role"); if (role) role.textContent = ok ? ROLES[i] : "";
       if (ok) right++;
     });
-    const plastic = slots.includes("plasticFibre");
-    U.say("#msg", right === 4 ? "That's a real sea food chain! &#127881; Without tiny diatoms, none of the bigger animals would have food." :
-      `${right} of 4 in the right place.${plastic ? " <b>Plastic isn't food</b> – but sometimes animals eat it by mistake." : ""} Start with the one that makes its own food.`, right === 4 ? "good" : "try");
+    const notFood = decoy && slots.includes(decoy) ? (PLANKTON_TYPES[decoy].plastic ?
+      " <b>Plastic isn't food</b> – but sometimes animals eat it by mistake." : ` <b>A ${U.lname(decoy)} isn't food.</b>`) : "";
+    U.say("#msg", right === 4 ? "That's a real sea food chain! &#127881; Without tiny plant-like plankton, none of the bigger animals would have food." :
+      `${right} of 4 in the right place.${notFood} Start with the one that makes its own food.`, right === 4 ? "good" : "try");
   };
   U.$("#again").onclick = start;
   start();
