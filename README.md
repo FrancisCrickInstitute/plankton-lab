@@ -62,7 +62,8 @@ of the pages in `activities/` and add it to `data/activities.js`.
 The activities use only the plankton listed in `PLANKTON_INCLUDED` at the top
 of `data/plankton-types.js`. Change that list and every activity follows: each
 builds its samples, cards and questions from it, and an activity that can't work
-with the list (for example "Plankton or plastic?" with no plastic) is hidden.
+with the list (for example "Plankton or plastic?" with no plastic) stays on the
+home page with a "Requires different selection of plankton" banner.
 `tools/choose-plankton.html` shows every type to pick from.
 
 ## Images and licences

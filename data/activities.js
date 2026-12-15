@@ -2,7 +2,8 @@
  * The list of activities shown on the home page and in the switcher menu.
  *
  * needs(L): whether the activity works with the included plankton, given
- * PLANKTON_LISTS. If not, it's hidden, and needsText says what it's missing.
+ * PLANKTON_LISTS. If not, the home page marks it as needing a different
+ * selection, the menu leaves it out, and needsText says what it's missing.
  */
 window.ACTIVITIES = [
   { id: "meet-the-plankton", title: "Meet the plankton", icon: "jellyfish", skill: "Getting to know plankton",

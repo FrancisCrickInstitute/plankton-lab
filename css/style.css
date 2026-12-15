@@ -162,6 +162,12 @@ img.pk-photo { object-fit: cover; border-radius: 10px; }
 }
 .act:hover { border-color: var(--sea); }
 .act.main { border-color: var(--sun); }
+.act.off { position: relative; overflow: hidden; background: #f4f4f4; }
+.act.off > :not(.off-banner) { opacity: 0.4; }
+.act .off-banner {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 1;
+  background: var(--navy); color: #fff; font-weight: 800; font-size: 15px; text-align: center; padding: 6px 10px;
+}
 .act svg { width: 72px; height: 72px; flex: none; background: var(--foam); border-radius: 14px; }
 .act h3 { font-size: 19px; margin-bottom: 4px; }
 .act p { font-size: 15px; color: var(--muted); margin: 0; }

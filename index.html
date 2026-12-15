@@ -27,17 +27,19 @@
     U.prefer(["copepod", "diatomChain", "crabLarva"], PLANKTON_LISTS.plankton, 3).forEach((t) => {
       document.getElementById("heroArt").insertAdjacentHTML("beforeend", PlanktonArt.icon(t, { drawingOnly: true }));
     });
-    const shown = ACTIVITIES.filter((a) => U.activityReady(a));
     const groups = [];
-    shown.forEach((a) => { if (!groups.includes(a.skill)) groups.push(a.skill); });
+    ACTIVITIES.forEach((a) => { if (!groups.includes(a.skill)) groups.push(a.skill); });
     const list = document.getElementById("list");
     groups.forEach((g) => {
       const sec = U.el("section", { class: "skill-group" }, `<h2>${g}</h2>`);
       const grid = U.el("div", { class: "act-grid" });
-      shown.filter((a) => a.skill === g).forEach((a) => {
+      ACTIVITIES.filter((a) => a.skill === g).forEach((a) => {
+        // Activities the included plankton can't support stay listed, marked as off.
+        const ready = U.activityReady(a);
         grid.insertAdjacentHTML("beforeend",
-          `<a class="act ${a.status === "main" ? "main" : ""}" href="activities/${a.id}.html">
-             ${PlanktonArt.icon(U.activityIcon(a), { drawingOnly: true })}
+          `<a class="act ${a.status === "main" ? "main" : ""}${ready ? "" : " off"}" href="activities/${a.id}.html"${ready ? "" : ` title="Needs ${a.needsText}"`}>
+             ${ready ? "" : '<span class="off-banner">Requires different selection of plankton</span>'}
+             ${PlanktonArt.icon(ready ? U.activityIcon(a) : a.icon, { drawingOnly: true })}
              <div><h3>${a.title}</h3><p>${a.blurb}</p>
              <span class="tag">${a.years}</span>${a.status === "main" ? ' <span class="tag star">Start here</span>' : ""}</div>
            </a>`);
