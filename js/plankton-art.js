@@ -234,6 +234,38 @@
       return s;
     },
 
+    bristleWormLarva(rng) {
+      // A 3-day Platynereis larva: a ring of cilia, eyes, four yolk droplets and three bristled segments.
+      let s = "";
+      [[7, 0], [19, 1], [30, 2]].forEach(([y, k]) => {
+        const w = 10 - k * 1.5;
+        [1, -1].forEach((sx) => {
+          for (let i = 0; i < 4; i++) {
+            const a = range(rng, -0.15, 0.55) + i * 0.12;
+            const len = range(rng, 14, 20) - k * 2;
+            s += `<line x1="${f(sx * w)}" y1="${y}" x2="${f(sx * (w + Math.cos(a) * len))}" y2="${f(y + Math.sin(a) * len)}" stroke="${ZOO.stroke}" stroke-width="0.7"/>`;
+          }
+        });
+      });
+      s += `<path d="M-15,-2 L-10,36 Q0,46 10,36 L15,-2 Z" fill="${ZOO.fill}" stroke="${ZOO.stroke}" stroke-width="1.4"/>`;
+      s += `<path d="M-13,13 L13,13 M-11.5,25 L11.5,25" stroke="${ZOO.stroke}" stroke-width="0.8" opacity="0.7"/>`;
+      [[-5, 4], [5, 4], [-5, 13], [5, 13]].forEach(([x, y]) => {
+        s += `<circle cx="${x + range(rng, -1, 1)}" cy="${y}" r="4.5" fill="rgba(200,160,90,0.55)" stroke="#8a6a4a" stroke-width="0.6"/>`;
+      });
+      s += `<ellipse cx="0" cy="-17" rx="24" ry="19" fill="${ZOO.fill}" stroke="${ZOO.stroke}" stroke-width="1.6"/>`;
+      s += `<path d="M-24,-15 Q0,-9 24,-15" fill="none" stroke="${ZOO.stroke}" stroke-width="1.6" stroke-dasharray="2 1.5"/>`;
+      [1, -1].forEach((sx) => {
+        for (let i = 0; i < 5; i++) {
+          const a = -0.5 + i * 0.25 + range(rng, -0.08, 0.08);
+          s += `<line x1="${sx * 24}" y1="-15" x2="${f(sx * (24 + Math.cos(a) * 10))}" y2="${f(-15 + Math.sin(a) * 10)}" stroke="${ZOO.stroke}" stroke-width="0.6"/>`;
+        }
+      });
+      for (let i = -2; i <= 2; i++) s += `<line x1="${i}" y1="-36" x2="${f(i * 2.5 + range(rng, -1, 1))}" y2="-47" stroke="${ZOO.stroke}" stroke-width="0.6"/>`;
+      [[-8, -24, 2.4], [8, -24, 2.4], [-5, -28, 1.6], [5, -28, 1.6]].forEach(([x, y, r]) => {
+        s += `<circle cx="${x}" cy="${y}" r="${r}" fill="#7a2e1c"/>`;
+      });
+      return s;
+    },
     arrowWorm(rng) {
       const bend = range(rng, -6, 6);
       let s = "";
@@ -376,6 +408,26 @@
         s += `<line x1="0" y1="0" x2="${f(Math.cos(a) * 50)}" y2="${f(Math.sin(a) * 50)}" stroke="#5a2a6e" stroke-width="2"/>`;
       }
       return s + `<circle r="27" fill="#7d3c98" stroke="#4a1f5c" stroke-width="2"/><circle cx="-8" cy="-8" r="7" fill="#fff" opacity="0.2"/>`;
+    },
+    bristleWorm(rng) {
+      const n = 22, ph = rng() * 6;
+      const pts = [];
+      for (let i = 0; i < n; i++) pts.push([-46 + i * 4.4, 7 * Math.sin(i * 0.45 + ph) * (i / n)]);
+      let s = "";
+      pts.forEach(([x, y], i) => {
+        if (i < 2) return;
+        [1, -1].forEach((sy) => {
+          s += `<path d="M${f(x)},${f(y + sy * 3)} l${f(range(rng, -1, 1))},${sy * 6} m0,0 l-2,${sy * 3} m2,${-sy * 3} l2,${sy * 3}" fill="none" stroke="${ZOO.stroke}" stroke-width="0.7"/>`;
+        });
+      });
+      const d = "M" + pts.map((p) => f(p[0]) + "," + f(p[1])).join(" L");
+      s += `<path d="${d}" fill="none" stroke="${ZOO.stroke}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s += `<path d="${d}" fill="none" stroke="#e3c79c" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      pts.forEach(([x, y], i) => { if (i > 1 && i < n - 1) s += `<line x1="${f(x - 2.2)}" y1="${f(y - 3)}" x2="${f(x - 2.2)}" y2="${f(y + 3)}" stroke="${ZOO.stroke}" stroke-width="0.5" opacity="0.6"/>`; });
+      const [hx, hy] = pts[0];
+      s += `<path d="M${f(hx - 2)},${f(hy - 2)} l-8,-4 M${f(hx - 2)},${f(hy + 2)} l-8,4 M${f(hx - 3)},${f(hy)} l-7,0" stroke="${ZOO.stroke}" stroke-width="0.8"/>`;
+      s += `<circle cx="${f(hx + 1)}" cy="${f(hy - 1.8)}" r="0.9" fill="#3a2416"/><circle cx="${f(hx + 1)}" cy="${f(hy + 1.8)}" r="0.9" fill="#3a2416"/>`;
+      return s;
     },
     copepodAdult(rng) { return draw.copepod(rng, { eggs: true }); },
     puffin() {

@@ -90,6 +90,11 @@ window.PLANKTON_TYPES = {
     fact: "Copepods hatch as tiny swimmers with 3 pairs of legs. They grow up but stay in the plankton.",
     photo: null
   },
+  bristleWormLarva: {
+    name: "Bristle worm larva (Platynereis)", group: "zoo", stage: "larva", adult: "bristleWorm", sizeUm: 200, scene: 0.5,
+    fact: "This baby sea worm swims with a ring of tiny hairs. It finds the light with eyes made of just two cells each.",
+    photo: null
+  },
 
   /* Not plankton */
   plasticFragment: {
@@ -123,6 +128,7 @@ window.PLANKTON_TYPES = {
   fish: { name: "Herring", group: "adult", sizeUm: 300000, photo: null },
   starfish: { name: "Starfish", group: "adult", sizeUm: 150000, photo: null },
   urchin: { name: "Sea urchin", group: "adult", sizeUm: 60000, photo: null },
+  bristleWorm: { name: "Bristle worm", group: "adult", sizeUm: 40000, photo: null },
   copepodAdult: { name: "Grown-up copepod", group: "adult", sizeUm: 1500, photo: null },
   puffin: { name: "Puffin", group: "adult", sizeUm: 300000, photo: null },
   seal: { name: "Seal", group: "adult", sizeUm: 1800000, photo: null },

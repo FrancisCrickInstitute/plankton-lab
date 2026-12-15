@@ -299,5 +299,28 @@ window.PLANKTON_PHOTOS = {
       "source": "https://commons.wikimedia.org/wiki/File:Nurdles_dispertion_2.jpg",
       "note": "Plastic pellets on a beach"
     }
+  ],
+  "bristleWormLarva": [
+    {
+      "src": "images/larvae/bristle-worm/platynereis-larva-3-days.jpg",
+      "author": "Randel et al., eLife 2014 (still from a video)",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neuronal-connectome-of-a-sensory-motor-circuit-for-visual-navigation-elife02730v010.ogv",
+      "note": "A 3-day-old larva. Can you see its bristles and yolk drops?"
+    },
+    {
+      "src": "images/larvae/bristle-worm/platynereis-larva-head-eyes.jpg",
+      "author": "Randel et al., eLife 2014 (still from a video)",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neuronal-connectome-of-a-sensory-motor-circuit-for-visual-navigation-elife02730v009.ogv",
+      "note": "Close-up of the head. The red spots are its eyes."
+    },
+    {
+      "src": "images/larvae/bristle-worm/platynereis-larvae-swimming.jpg",
+      "author": "Randel et al., eLife 2014 (still from a video)",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neuronal-connectome-of-a-sensory-motor-circuit-for-visual-navigation-elife02730v007.ogv",
+      "note": "Larvae swimming. They turn to swim towards the light."
+    }
   ]
 };
