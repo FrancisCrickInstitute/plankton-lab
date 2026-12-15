@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="../css/style.css?v=6b27452d">
   <style>
     .units { margin: 8px 0 2px; }
-    #m { background: radial-gradient(#f3f8f7, #cfe2e1); cursor: crosshair; }
+    /* touch-action: none stops a finger drag from scrolling the page instead of drawing. */
+    #m { background: radial-gradient(#f3f8f7, #cfe2e1); cursor: crosshair; touch-action: none; }
     .live { font-size: 28px; font-weight: 800; color: var(--navy); }
     .ok { color: var(--good); font-weight: 800; } .meh { color: var(--try); font-weight: 800; }
   </style>
@@ -18,7 +19,7 @@
     <div>
       <div class="stage"><svg id="m" class="scene" viewBox="0 0 1000 600"></svg></div>
       <p class="units" id="units"></p>
-      <p class="hint">Drag across the plankton from one end to the other, the <b>longest</b> way. Check the scale bar – every picture is zoomed in by a different amount!</p>
+      <p class="hint">Measure the plankton the <b>longest</b> way: drag from one end to the other, or tap one end and then the other. Drag the round handles to get it just right. Check the scale bar – every picture is zoomed in by a different amount!</p>
     </div>
     <div>
       <div class="panel">
@@ -78,26 +79,67 @@
       `<b>µm</b> means micrometre. 1,000 µm make 1 mm, so <b>${1000 / bar}</b> scale bars in a line would make 1 mm.`;
     svg.querySelector("#bar").innerHTML = `<rect x="40" y="535" width="${bw}" height="12" fill="#15303d"/><text x="${40 + bw / 2}" y="525" text-anchor="middle" font-size="26" font-weight="800" fill="#15303d">${bar.toLocaleString()} µm</text>`;
     spec = { type, info };
-    line = null;
+    line = null; first = null;
     U.$("#name").textContent = info.name;
     U.$("#which").textContent = `Plankton ${(idx % queue.length) + 1} of ${queue.length}`;
     U.$("#live").innerHTML = "–"; U.$("#save").disabled = true; U.$("#msg").innerHTML = "";
   }
 
+  // A hollow handle at each end, big enough for a finger, that still shows
+  // the exact end point through its middle.
+  const HANDLE = 22, GRAB = 44, TAP = 12;
+  let first = null; // the first tap, while waiting for the second
   function drawLine() {
-    if (!line) return;
+    const ln = svg.querySelector("#ln");
+    if (!line) {
+      ln.innerHTML = first ? `<circle cx="${first.x}" cy="${first.y}" r="6" fill="#e8604c"/><circle cx="${first.x}" cy="${first.y}" r="${HANDLE}" fill="none" stroke="#e8604c" stroke-width="3" stroke-dasharray="6 5"/>` : "";
+      U.$("#live").innerHTML = first ? "Now tap the other end" : "–";
+      U.$("#save").disabled = true;
+      return;
+    }
     const [a, b] = line;
     const ang = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2, cx = Math.cos(ang) * 12, cy = Math.sin(ang) * 12;
-    svg.querySelector("#ln").innerHTML = `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#e8604c" stroke-width="4"/>` +
-      [a, b].map((p) => `<line x1="${p.x - cx}" y1="${p.y - cy}" x2="${p.x + cx}" y2="${p.y + cy}" stroke="#e8604c" stroke-width="4"/>`).join("");
+    ln.innerHTML = `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#e8604c" stroke-width="4"/>` +
+      [a, b].map((p) => `<line x1="${p.x - cx}" y1="${p.y - cy}" x2="${p.x + cx}" y2="${p.y + cy}" stroke="#e8604c" stroke-width="4"/>` +
+        `<circle class="handle" cx="${p.x}" cy="${p.y}" r="${HANDLE}" fill="rgba(255,255,255,0.25)" stroke="#e8604c" stroke-width="3"/>`).join("");
     const um = Math.hypot(b.x - a.x, b.y - a.y) / pxPerUm;
     U.$("#live").innerHTML = fmt(um);
+    U.$("#save").disabled = Math.hypot(b.x - a.x, b.y - a.y) < 10;
     return um;
   }
-  let dragging = false;
-  svg.addEventListener("pointerdown", (e) => { const p = U.svgPoint(svg, e); line = [p, p]; dragging = true; svg.setPointerCapture(e.pointerId); });
-  svg.addEventListener("pointermove", (e) => { if (!dragging) return; line[1] = U.svgPoint(svg, e); drawLine(); });
-  svg.addEventListener("pointerup", () => { dragging = false; U.$("#save").disabled = !line || Math.hypot(line[1].x - line[0].x, line[1].y - line[0].y) < 10; });
+  // One gesture at a time: move a handle, or start a new line by dragging or tapping.
+  let gesture = null;
+  svg.addEventListener("pointerdown", (e) => {
+    if (gesture) return;
+    const p = U.svgPoint(svg, e);
+    const near = line ? line.map((q) => Math.hypot(q.x - p.x, q.y - p.y)) : [];
+    const end = near.length && Math.min(...near) <= GRAB ? near.indexOf(Math.min(...near)) : -1;
+    gesture = end >= 0 ? { id: e.pointerId, handle: end, off: { x: line[end].x - p.x, y: line[end].y - p.y } } : { id: e.pointerId, start: p, moved: false };
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    const p = U.svgPoint(svg, e);
+    if (gesture.handle !== undefined) {
+      line[gesture.handle] = { x: p.x + gesture.off.x, y: p.y + gesture.off.y };
+    } else {
+      if (!gesture.moved && Math.hypot(p.x - gesture.start.x, p.y - gesture.start.y) < TAP) return;
+      gesture.moved = true; first = null;
+      line = [gesture.start, p];
+    }
+    drawLine();
+  });
+  const endGesture = (e, cancelled) => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    if (!cancelled && gesture.handle === undefined && !gesture.moved) {
+      // A tap: the first sets one end, the second finishes the line.
+      if (first) { line = [first, gesture.start]; first = null; } else { first = gesture.start; line = null; }
+    }
+    gesture = null;
+    drawLine();
+  };
+  svg.addEventListener("pointerup", (e) => endGesture(e, false));
+  svg.addEventListener("pointercancel", (e) => endGesture(e, true));
 
   U.$("#save").onclick = () => {
     const um = drawLine();
