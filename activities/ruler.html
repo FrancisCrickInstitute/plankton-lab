@@ -24,13 +24,14 @@
       <div class="panel">
         <h2 id="name"></h2>
         <p class="hint" id="which"></p>
+        <div class="seg" id="angle" role="group" aria-label="How the plankton lie" style="margin-bottom:12px"><button data-v="straight" class="on">Straight</button><button data-v="any">Any angle</button></div>
         <div>Your measurement:</div>
         <div class="live" id="live">–</div>
         <div class="row" style="margin-top:12px"><button class="btn" id="save" disabled>Save &amp; next</button><button class="btn secondary" id="skip">Skip</button></div>
         <div id="msg"></div>
       </div>
       <div class="panel"><details class="teacher"><summary>For teachers</summary>
-        <p>Measuring with a scale (Y5/Y6 measurement; KS2 "taking measurements with increasing accuracy"). 1000 micrometres (µm) = 1 millimetre. A human hair is roughly 70 µm wide. Measurements within 15% count as close.</p>
+        <p>Measuring with a scale (Y5/Y6 measurement; KS2 "taking measurements with increasing accuracy"). 1000 micrometres (µm) = 1 millimetre. A human hair is roughly 70 µm wide. Measurements within 15% count as close. Start with <b>Straight</b>; <b>Any angle</b> turns each plankton, as they lie on a real slide, so children measure on a slant.</p>
       </details></div>
     </div>
   </div>
@@ -50,7 +51,7 @@
   const NICE = [10, 20, 50, 100, 200, 250, 500, 1000, 2000, 5000];
   const svg = U.$("#m");
   const queue = U.shuffle(SPECIMENS);
-  let idx = 0, spec, pxPerUm, line = null, results = [];
+  let idx = 0, spec, pxPerUm, line = null, results = [], anyAngle = false;
   const fmt = (um) => um >= 1000 ? `${Math.round(um).toLocaleString()} µm <small>(${(um / 1000).toFixed(1)} mm)</small>` : `${Math.round(um)} µm`;
 
   function load() {
@@ -61,12 +62,15 @@
     const bb = svg.querySelector("#spec use").getBBox();
     const longW = bb.width >= bb.height;
     const len = Math.max(bb.width, bb.height), short = Math.min(bb.width, bb.height);
-    // Zoom by a random amount, but keep the whole drawing inside the picture
-    // (900 × 460, above the scale bar).
-    const s = Math.min((420 + Math.random() * 300) / len, 900 / len, 460 / short);
+    // The long side lies flat, then "Any angle" turns it by a random amount.
+    const turn = anyAngle ? Math.random() * 180 : 0;
+    const c = Math.abs(Math.cos((turn * Math.PI) / 180)), sn = Math.abs(Math.sin((turn * Math.PI) / 180));
+    // Zoom by a random amount, but keep the whole turned drawing inside the
+    // picture (900 × 460, above the scale bar).
+    const s = Math.min((420 + Math.random() * 300) / len, 900 / (len * c + short * sn), 460 / (len * sn + short * c));
     const target = len * s; // on-screen length in svg units
     const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
-    svg.querySelector("#spec").setAttribute("transform", `translate(500,260) scale(${s}) rotate(${longW ? 0 : 90}) translate(${-cx},${-cy})`);
+    svg.querySelector("#spec").setAttribute("transform", `translate(500,260) rotate(${turn.toFixed(1)}) scale(${s}) rotate(${longW ? 0 : 90}) translate(${-cx},${-cy})`);
     pxPerUm = target / info.sizeUm;
     const bar = NICE.find((n) => n * pxPerUm >= 90) || NICE[NICE.length - 1];
     const bw = bar * pxPerUm;
@@ -104,6 +108,11 @@
     idx++; load();
   };
   U.$("#skip").onclick = () => { idx++; load(); };
+  U.$$("#angle button").forEach((b) => b.onclick = () => {
+    U.$$("#angle button").forEach((x) => x.classList.toggle("on", x === b));
+    anyAngle = b.dataset.v === "any";
+    load();
+  });
 
   function drawTable() {
     const rows = results.slice().sort((a, b) => a.um - b.um);
