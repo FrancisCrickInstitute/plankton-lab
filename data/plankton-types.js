@@ -24,7 +24,8 @@
  * Set it to null to use every type.
  */
 window.PLANKTON_INCLUDED = [
-  "diatomPennate", "dinoflagellate", "copepod", "jellyfish", "bristleWormLarva", "sandGrain"
+  "diatomPennate", "dinoflagellate", "copepod", "jellyfish", "bristleWormLarva",
+  "sandGrain", "plasticFragment", "plasticFibre"
 ];
 
 window.PLANKTON_TYPES = {
