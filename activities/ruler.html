@@ -6,6 +6,7 @@
   <title>Plankton ruler</title>
   <link rel="stylesheet" href="../css/style.css?v=6b27452d">
   <style>
+    .units { margin: 8px 0 2px; }
     #m { background: radial-gradient(#f3f8f7, #cfe2e1); cursor: crosshair; }
     .live { font-size: 28px; font-weight: 800; color: var(--navy); }
     .ok { color: var(--good); font-weight: 800; } .meh { color: var(--try); font-weight: 800; }
@@ -16,6 +17,7 @@
   <div class="layout">
     <div>
       <div class="stage"><svg id="m" class="scene" viewBox="0 0 1000 600"></svg></div>
+      <p class="units" id="units"></p>
       <p class="hint">Drag across the plankton from one end to the other, the <b>longest</b> way. Check the scale bar – every picture is zoomed in by a different amount!</p>
     </div>
     <div>
@@ -58,14 +60,18 @@
     svg.innerHTML = `<g id="spec"><use href="#pk-${type}-${v}"/></g><g id="bar"></g><g id="ln"></g>`;
     const bb = svg.querySelector("#spec use").getBBox();
     const longW = bb.width >= bb.height;
-    const len = Math.max(bb.width, bb.height);
-    const target = 420 + Math.random() * 300; // on-screen length in svg units
-    const s = target / len;
+    const len = Math.max(bb.width, bb.height), short = Math.min(bb.width, bb.height);
+    // Zoom by a random amount, but keep the whole drawing inside the picture
+    // (900 × 460, above the scale bar).
+    const s = Math.min((420 + Math.random() * 300) / len, 900 / len, 460 / short);
+    const target = len * s; // on-screen length in svg units
     const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
-    svg.querySelector("#spec").setAttribute("transform", `translate(500,280) scale(${s}) rotate(${longW ? 0 : 90}) translate(${-cx},${-cy})`);
+    svg.querySelector("#spec").setAttribute("transform", `translate(500,260) scale(${s}) rotate(${longW ? 0 : 90}) translate(${-cx},${-cy})`);
     pxPerUm = target / info.sizeUm;
     const bar = NICE.find((n) => n * pxPerUm >= 90) || NICE[NICE.length - 1];
     const bw = bar * pxPerUm;
+    U.$("#units").innerHTML = bar >= 1000 ? `The scale bar is <b>${bar / 1000} mm</b> long (${bar.toLocaleString()} µm).` :
+      `<b>µm</b> means micrometre. 1,000 µm make 1 mm, so <b>${1000 / bar}</b> scale bars in a line would make 1 mm.`;
     svg.querySelector("#bar").innerHTML = `<rect x="40" y="535" width="${bw}" height="12" fill="#15303d"/><text x="${40 + bw / 2}" y="525" text-anchor="middle" font-size="26" font-weight="800" fill="#15303d">${bar.toLocaleString()} µm</text>`;
     spec = { type, info };
     line = null;
