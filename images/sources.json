@@ -65,6 +65,15 @@
       { "commons_category": "Category:Metanauplii", "limit": 4 }
     ],
     "adults": [
+      { "commons": "File:Carcinus maenas white background.jpg" },
+      { "commons": "File:Carcinus maenas (Strandkrabbe, shore crab) (28179285974).jpg" },
+      { "commons": "File:Carcinus maenas 265985941.jpg" },
+      { "commons": "File:PlatynereisDumeriliiAtoke.tif" },
+      { "commons": "File:PlatynereisDumeriliiMaleEpitoke.tif" },
+      { "commons": "File:Harbor seal hauled out on the rocks, Children's Pool Beach, San Diego, California.jpg" },
+      { "commons": "File:Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg" },
+      { "commons": "File:Echinus esculentus Koster.jpg" },
+      { "commons": "File:Echinus esculentus Loch Fyne.jpg" },
       { "commons_category": "Category:Carcinus maenas", "limit": 4, "note": "shore crab" },
       { "commons_category": "Category:Asterias rubens", "limit": 4, "note": "common starfish" },
       { "commons_category": "Category:Clupea harengus", "limit": 4, "note": "herring" },

@@ -16,7 +16,7 @@
   "title": "File:Aquarium de La Rochelle - Asteria rubens 001.jpg"
  },
  "adults/atlantic-herring.jpg": {
-  "author": "Unknown authorUnknown author",
+  "author": "Unknown author",
   "description": "Atlantic herring",
   "licence": "Public domain",
   "licence_url": "",
@@ -30,6 +30,78 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Common_Sea_Urchin_(Echinus_esculentus),_Wick_of_Aith,_Fetlar_-_geograph.org.uk_-_6193846.jpg",
   "title": "File:Common Sea Urchin (Echinus esculentus), Wick of Aith, Fetlar - geograph.org.uk - 6193846.jpg"
+ },
+ "adults/harbour-seal-close-up.jpg": {
+  "author": "Christian David",
+  "description": "Close-up portrait of a harbor seal (Phoca vitulina) lying on the sandstone ledge; whiskers and mottled coat in fine detail.",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+  "title": "File:Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg"
+ },
+ "adults/harbour-seal-on-rocks.jpg": {
+  "author": "Christian David",
+  "description": "Harbor seal (Phoca vitulina) resting on the sandstone ledge at Children's Pool.",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Harbor_seal_hauled_out_on_the_rocks,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+  "title": "File:Harbor seal hauled out on the rocks, Children's Pool Beach, San Diego, California.jpg"
+ },
+ "adults/platynereis-adult-male-swimming.jpg": {
+  "author": "Martin G\u00fchmann",
+  "description": "Male epitoke of Platynereis dumerilii",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiMaleEpitoke.tif",
+  "title": "File:PlatynereisDumeriliiMaleEpitoke.tif"
+ },
+ "adults/platynereis-adult.jpg": {
+  "author": "Martin G\u00fchmann",
+  "description": "Atoke worm of Platynereis dumerilii swimming in a petridish",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiAtoke.tif",
+  "title": "File:PlatynereisDumeriliiAtoke.tif"
+ },
+ "adults/sea-urchin-koster.jpg": {
+  "author": "Bengt Littorin",
+  "description": "Echinus esculentus in Koster, Sweden",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Koster.jpg",
+  "title": "File:Echinus esculentus Koster.jpg"
+ },
+ "adults/sea-urchin-loch-fyne.jpg": {
+  "author": "gordon.milligan from Dundee, Scotland",
+  "description": "common sea urchin (Echinus esculentus). Dundee Subaqua Club trip to Dogfish Reef, Furnace, Loch Fyne. 1st March 2014.",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Loch_Fyne.jpg",
+  "title": "File:Echinus esculentus Loch Fyne.jpg"
+ },
+ "adults/shore-crab-underwater.jpg": {
+  "author": "Lars Behnke",
+  "description": "RX100M2 with INON UCL-100 and signle INON S-2000 strobe",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_(Strandkrabbe,_shore_crab)_(28179285974).jpg",
+  "title": "File:Carcinus maenas (Strandkrabbe, shore crab) (28179285974).jpg"
+ },
+ "adults/shore-crab-with-eggs.jpg": {
+  "author": "Josh Boe",
+  "description": "European Green Crab (Carcinus maenas)",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_265985941.jpg",
+  "title": "File:Carcinus maenas 265985941.jpg"
+ },
+ "adults/shore-crab.jpg": {
+  "author": "Lycaon",
+  "description": "Carcinus maenas - white background",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_white_background.jpg",
+  "title": "File:Carcinus maenas white background.jpg"
  },
  "larvae/bristle-worm/platynereis-larva-3-days.jpg": {
   "author": "Randel N, Asadulina A, Bezares-Calderon L, Veraszto C, Williams E, Conzelmann M, Shahidi R, Jekely G",

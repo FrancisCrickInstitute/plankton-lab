@@ -450,5 +450,131 @@ window.PLANKTON_PHOTOS = {
       "source": "https://commons.wikimedia.org/wiki/File:Marinesnow-splash.jpg",
       "note": "Marine snow falling through the deep sea"
     }
+  ],
+  "crab": [
+    {
+      "src": "images/adults/shore-crab.jpg",
+      "author": "Lycaon",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_white_background.jpg",
+      "note": "A shore crab, common on British beaches"
+    },
+    {
+      "src": "images/adults/shore-crab-underwater.jpg",
+      "author": "Lars Behnke",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_(Strandkrabbe,_shore_crab)_(28179285974).jpg"
+    },
+    {
+      "src": "images/adults/shore-crab-with-eggs.jpg",
+      "author": "Josh Boe",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_265985941.jpg",
+      "note": "A mother crab carrying her eggs. Each egg hatches into a zoea larva."
+    }
+  ],
+  "fish": [
+    {
+      "src": "images/adults/atlantic-herring.jpg",
+      "author": "Unknown author",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_herring.jpg"
+    }
+  ],
+  "starfish": [
+    {
+      "src": "images/adults/aquarium-de-la-rochelle---asteria-rubens-001.jpg",
+      "author": "William Scot",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Aquarium_de_La_Rochelle_-_Asteria_rubens_001.jpg",
+      "note": "A common starfish"
+    }
+  ],
+  "urchin": [
+    {
+      "src": "images/adults/sea-urchin-koster.jpg",
+      "author": "Bengt Littorin",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Koster.jpg"
+    },
+    {
+      "src": "images/adults/sea-urchin-loch-fyne.jpg",
+      "author": "gordon.milligan from Dundee, Scotland",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Loch_Fyne.jpg",
+      "note": "In a Scottish sea loch"
+    },
+    {
+      "src": "images/adults/common-sea-urchin-echinus-esculentus-wick-of-aith-fetlar---geograph.org.uk---619.jpg",
+      "author": "Mike Pennington",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Sea_Urchin_(Echinus_esculentus),_Wick_of_Aith,_Fetlar_-_geograph.org.uk_-_6193846.jpg",
+      "note": "On a rock in Shetland"
+    }
+  ],
+  "bristleWorm": [
+    {
+      "src": "images/adults/platynereis-adult.jpg",
+      "author": "Martin Gühmann",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiAtoke.tif",
+      "note": "A grown-up Platynereis worm. Can you see its bristles?"
+    },
+    {
+      "src": "images/adults/platynereis-adult-male-swimming.jpg",
+      "author": "Martin Gühmann",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiMaleEpitoke.tif",
+      "note": "A grown-up male, ready to swim up and find a mate"
+    }
+  ],
+  "copepodAdult": [
+    {
+      "src": "images/zooplankton/copepods/aerjalgne-copepoda.jpg",
+      "author": "Janek Lass",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerjalgne_(Copepoda).jpg"
+    },
+    {
+      "src": "images/zooplankton/copepods/aerjalgne.jpg",
+      "author": "Janek Lass",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerjalgne.jpg"
+    },
+    {
+      "src": "images/zooplankton/copepods/noaa-copepod-fish3250.jpg",
+      "author": "Matt Wilson/Jay Clark, NOAA Fisheries",
+      "licence": "Public domain (NOAA Photo Library)",
+      "source": "https://noaa.gov/media/79068"
+    },
+    {
+      "src": "images/zooplankton/copepods/noaa-copepod-fish3258.jpg",
+      "author": "Matt Wilson/Jay Clark, NOAA Fisheries",
+      "licence": "Public domain (NOAA Photo Library)",
+      "source": "https://noaa.gov/media/79827"
+    }
+  ],
+  "puffin": [
+    {
+      "src": "images/adults/20260614-puffin.jpg",
+      "author": "DepthsInspired",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20260614_Puffin.jpg"
+    }
+  ],
+  "seal": [
+    {
+      "src": "images/adults/harbour-seal-close-up.jpg",
+      "author": "Christian David",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+      "note": "A harbour seal, also called a common seal"
+    },
+    {
+      "src": "images/adults/harbour-seal-on-rocks.jpg",
+      "author": "Christian David",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Harbor_seal_hauled_out_on_the_rocks,_Children%27s_Pool_Beach,_San_Diego,_California.jpg"
+    }
   ]
 };
