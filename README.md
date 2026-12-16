@@ -51,7 +51,7 @@ data/scenes.js           real photo samples for "Too many to count" (empty for n
 images/                  real photos, grouped; see images/README.md
 scripts/fetch_images.py  downloads openly licensed photos + writes credits
 scripts/version_assets.py  stamps links to .js/.css files so browsers fetch new copies
-tools/choose-plankton.html  every type with a drawing and a photo, to choose which to use (temporary)
+tools/choose-plankton.html  every example with its drawing and all its photos, for tutors to choose which to use
 tools/gallery.html       every drawing and its variations (for checking)
 tools/annotate.html      mark plankton on a real photo to make a counting answer key
 ```
