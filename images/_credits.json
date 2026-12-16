@@ -16,7 +16,7 @@
   "title": "File:Aquarium de La Rochelle - Asteria rubens 001.jpg"
  },
  "adults/atlantic-herring.jpg": {
-  "author": "Unknown authorUnknown author",
+  "author": "Unknown author",
   "description": "Atlantic herring",
   "licence": "Public domain",
   "licence_url": "",
@@ -30,6 +30,78 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Common_Sea_Urchin_(Echinus_esculentus),_Wick_of_Aith,_Fetlar_-_geograph.org.uk_-_6193846.jpg",
   "title": "File:Common Sea Urchin (Echinus esculentus), Wick of Aith, Fetlar - geograph.org.uk - 6193846.jpg"
+ },
+ "adults/harbour-seal-close-up.jpg": {
+  "author": "Christian David",
+  "description": "Close-up portrait of a harbor seal (Phoca vitulina) lying on the sandstone ledge; whiskers and mottled coat in fine detail.",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+  "title": "File:Close-up portrait of a harbor seal, Children's Pool Beach, San Diego, California.jpg"
+ },
+ "adults/harbour-seal-on-rocks.jpg": {
+  "author": "Christian David",
+  "description": "Harbor seal (Phoca vitulina) resting on the sandstone ledge at Children's Pool.",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Harbor_seal_hauled_out_on_the_rocks,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+  "title": "File:Harbor seal hauled out on the rocks, Children's Pool Beach, San Diego, California.jpg"
+ },
+ "adults/platynereis-adult-male-swimming.jpg": {
+  "author": "Martin G\u00fchmann",
+  "description": "Male epitoke of Platynereis dumerilii",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiMaleEpitoke.tif",
+  "title": "File:PlatynereisDumeriliiMaleEpitoke.tif"
+ },
+ "adults/platynereis-adult.jpg": {
+  "author": "Martin G\u00fchmann",
+  "description": "Atoke worm of Platynereis dumerilii swimming in a petridish",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiAtoke.tif",
+  "title": "File:PlatynereisDumeriliiAtoke.tif"
+ },
+ "adults/sea-urchin-koster.jpg": {
+  "author": "Bengt Littorin",
+  "description": "Echinus esculentus in Koster, Sweden",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Koster.jpg",
+  "title": "File:Echinus esculentus Koster.jpg"
+ },
+ "adults/sea-urchin-loch-fyne.jpg": {
+  "author": "gordon.milligan from Dundee, Scotland",
+  "description": "common sea urchin (Echinus esculentus). Dundee Subaqua Club trip to Dogfish Reef, Furnace, Loch Fyne. 1st March 2014.",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Loch_Fyne.jpg",
+  "title": "File:Echinus esculentus Loch Fyne.jpg"
+ },
+ "adults/shore-crab-underwater.jpg": {
+  "author": "Lars Behnke",
+  "description": "RX100M2 with INON UCL-100 and signle INON S-2000 strobe",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_(Strandkrabbe,_shore_crab)_(28179285974).jpg",
+  "title": "File:Carcinus maenas (Strandkrabbe, shore crab) (28179285974).jpg"
+ },
+ "adults/shore-crab-with-eggs.jpg": {
+  "author": "Josh Boe",
+  "description": "European Green Crab (Carcinus maenas)",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_265985941.jpg",
+  "title": "File:Carcinus maenas 265985941.jpg"
+ },
+ "adults/shore-crab.jpg": {
+  "author": "Lycaon",
+  "description": "Carcinus maenas - white background",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_white_background.jpg",
+  "title": "File:Carcinus maenas white background.jpg"
  },
  "larvae/bristle-worm/platynereis-larva-3-days.jpg": {
   "author": "Randel N, Asadulina A, Bezares-Calderon L, Veraszto C, Williams E, Conzelmann M, Shahidi R, Jekely G",
@@ -143,6 +215,54 @@
   "source": "https://commons.wikimedia.org/wiki/File:Bipinnaria.jpg",
   "title": "File:Bipinnaria.jpg"
  },
+ "larvae/starfish-urchin/echinocardium-cordatum-pluteus.jpg": {
+  "author": "Otto Larink",
+  "description": "Early pluteus larva of the heart urchin Echinocardium cordatum, width ca 600 \u00c2\u00b5m",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Echinocardium_cordatum_(Pennant,_1777)_early_pluteus_width_ca.JPEG",
+  "title": "File:Echinocardium cordatum (Pennant, 1777) early pluteus width ca.JPEG"
+ },
+ "larvae/starfish-urchin/echinopluteus-larva.jpg": {
+  "author": "Bruno C. Vellutini",
+  "description": "4-arm pluteus larva of an echinoderm. In this sea biscuit species Clypeaster subdepressus the larva grows 8 arms and stays around 20 days swimming before metamorphosis.",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Echinopluteus_larva.jpg",
+  "title": "File:Echinopluteus larva.jpg"
+ },
+ "larvae/starfish-urchin/psammechinus-miliaris-pluteus.jpg": {
+  "author": "Otto Larink",
+  "description": "Early pluteus of the heart urchin Psammechinus miliaris, lengh 500 \u00c2\u00b5m",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Psammechinus_miliaris_(Gmelin,_1778),_early_pluteus_ventral_view,_length_500_mu_Helgoland_5.JPEG",
+  "title": "File:Psammechinus miliaris (Gmelin, 1778), early pluteus ventral view, length 500 mu Helgoland 5.JPEG"
+ },
+ "not-plankton/bubbles/air-bubble-in-the-water.jpg": {
+  "author": "Moiseenko_E_T",
+  "description": "Air bubble in the water. The image was obtained using optical microscope at x300 magnification during adjustment.of the device.",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Air_bubble_in_the_water.jpg",
+  "title": "File:Air bubble in the water.jpg"
+ },
+ "not-plankton/bubbles/air-bubbles-micrograph.jpg": {
+  "author": "Aleph R",
+  "description": "This micrograph shows air bubbles suspended within a sample of human saliva, as a result of air mixing with the saliva in the mouth. In the image shown, a sample of human spit was put under a simple microscope, air bubbles were observed in the sample, as a result of the air mixing with the saliva wi",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_air_bubbles_suspended_within_a_sample_of_human_saliva.jpg",
+  "title": "File:Micrograph of air bubbles suspended within a sample of human saliva.jpg"
+ },
+ "not-plankton/microplastics/cigarette-filter-fibre.jpg": {
+  "author": "Th\u00e9r\u00e8se Nitschke, Agathe Bour, Magnus Bergquist, Marion Blanchard, Francesca Molinari & Bethanie Carney Almroth",
+  "description": "A risk for the aquatic environment is the release of loose fibres from cigarette filters. Within 14 days, one smoked cigarette filter releases about 100 fibres per day in slowly agitating, distilled water (2 cycles per s). Thereby, most detached fibres are smaller than 0.2 mm and range in the microp",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fibre_butt_cigarette_Y_m%C3%A9got_Nitschke_T_et_al_2023.png",
+  "title": "File:Fibre butt cigarette Y m\u00e9got Nitschke T et al 2023.png"
+ },
  "not-plankton/microplastics/microplastics-in-sediments.jpg": {
   "author": "Martin Wagner et al.",
   "description": "Microplastics in sediments from the rivers Elbe (A), Mosel (B), Neckar (C), and Rhine (D).Note the diverse shapes (filaments, fragments, and spheres) and that not all items are microplastics (e.g., aluminum foil (C) and glass spheres and sand (D), white arrowheads). The white bars represent 1 mm.",
@@ -158,6 +278,78 @@
   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "source": "https://commons.wikimedia.org/wiki/File:Nurdles_dispertion_2.jpg",
   "title": "File:Nurdles dispertion 2.jpg"
+ },
+ "not-plankton/microplastics/washing-machine-microfibres.jpg": {
+  "author": "U. Pirc, M. Vidmar, A. Mozer and  A. Kr\u017ean",
+  "description": "Emissions of microplastic fibers from microfiber fleece during domestic washing\u00a0; Scanning electron micrograph of PET microfibers. The material of the blankets was identified by FTIR as polyethylene terephthalate (PET), polyester. The fabric of the deep-red fleece blanket consisted of a ground texti",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Microfibre_Pollair_microplastique_filtre_machine_a_laver.webp",
+  "title": "File:Microfibre Pollair microplastique filtre machine a laver.webp"
+ },
+ "not-plankton/sand-detritus/marine-snow-splash.jpg": {
+  "author": "NOAA National Ocean Service",
+  "description": "Marine snow is biological detritus material that has aggregated and fallen down the water column",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Marinesnow-splash.jpg",
+  "title": "File:Marinesnow-splash.jpg"
+ },
+ "not-plankton/sand-detritus/marine-snow.jpg": {
+  "author": "NOAA National Ocean Service",
+  "description": "Marine snow is a shower of organic material falling from upper waters to the deep ocean",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Marine_snow.jpg",
+  "title": "File:Marine snow.jpg"
+ },
+ "not-plankton/sand-detritus/sand-gold-coast.jpg": {
+  "author": "PeterKopias",
+  "description": "Grains of singing sand under a microscope, sample taken Paradise Beach, Gold Coast, Australia",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sand_Australia_Gold_Coast.jpg",
+  "title": "File:Sand Australia Gold Coast.jpg"
+ },
+ "not-plankton/sand-detritus/sand-grains-building-sand.jpg": {
+  "author": "Alexander Klepnev",
+  "description": "Sand grains of yellow building sand. Microscope Lumam R-8. EPI lighting. The photo of each grain of sand is the result of multifocal stacking.",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%81%D1%87%D0%B8%D0%BD%D0%BA%D0%B8-1._%D0%96%D0%B5%D0%BB%D1%82%D1%8B%D0%B9_%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%81%D0%BE%D0%BA.jpg",
+  "title": "File:\u041f\u0435\u0441\u0447\u0438\u043d\u043a\u0438-1. \u0416\u0435\u043b\u0442\u044b\u0439 \u0441\u0442\u0440\u043e\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u043f\u0435\u0441\u043e\u043a.jpg"
+ },
+ "not-plankton/sand-detritus/sand-under-electron-microscope.jpg": {
+  "author": "NASA",
+  "description": "Grains of so-called \u201cOttawa Silica Sand\u201d under an electron microscope. Magnification 150x. \u201cOttawa Sand\u201d is a by-product of hydraulic mining of Ordovician orthoquartzites of the St. Peter Sandstone Formation of the Paleozoic intracratonic Illinois Basin.",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Sand_under_electron_microscope.jpg",
+  "title": "File:Sand under electron microscope.jpg"
+ },
+ "phytoplankton/coccolithophores/calcidiscus-leptoporus.jpg": {
+  "author": "NancePomerene",
+  "description": "SEM image of the diploid phase of C. leptoporus, showing coccoliths covering cell",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:9Calcidiscus_leptoporus,_diploid,_SEM,_showing_coccoliths.tif",
+  "title": "File:9Calcidiscus leptoporus, diploid, SEM, showing coccoliths.tif"
+ },
+ "phytoplankton/coccolithophores/emiliania-huxleyi.jpg": {
+  "author": "Alison R. Taylor (University of North Carolina Wilmington Microscopy Facility)",
+  "description": "Emiliania huxleyi \u2013 single-celled marine phytoplankton that produce calcium carbonate scales (coccoliths). A scanning electron micrograph of a single coccolithophore cell.",
+  "licence": "CC BY 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Emiliania_huxleyi_coccolithophore_(PLoS).png",
+  "title": "File:Emiliania huxleyi coccolithophore (PLoS).png"
+ },
+ "phytoplankton/coccolithophores/gephyrocapsa-oceanica.jpg": {
+  "author": "ja:User:NEON / commons:User:NEON_ja",
+  "description": "Gephyrocapsa oceanica Kamptner / from Mie Pref., Japan / SEM:JEOL JSM-6330F / scale bar = 1.0\u03bcm",
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Gephyrocapsa_oceanica.jpg",
+  "title": "File:Gephyrocapsa oceanica.jpg"
  },
  "phytoplankton/diatoms/back-to-the-basics.jpg": {
   "author": "Nicholas Wedige",
@@ -190,6 +382,22 @@
   "licence_url": "",
   "source": "https://commons.wikimedia.org/wiki/File:Colony_of_Chaetoceros_socialis.jpg",
   "title": "File:Colony of Chaetoceros socialis.jpg"
+ },
+ "phytoplankton/diatoms/coscinodiscus-excentricus.jpg": {
+  "author": "Kristian Peters",
+  "description": "Coscinodiscus excentricus, a round (centric) diatom",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coscinodiscus_excentricus.jpeg",
+  "title": "File:Coscinodiscus excentricus.jpeg"
+ },
+ "phytoplankton/diatoms/coscinodiscus-radiatus.jpg": {
+  "author": "Geographer",
+  "description": "Coscinodiscus radiatus 600x",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coscinodiscus_radiatus.jpg",
+  "title": "File:Coscinodiscus radiatus.jpg"
  },
  "phytoplankton/dinoflagellates/blue-tears-in-the-matsu-islands.jpg": {
   "author": "e_ella",

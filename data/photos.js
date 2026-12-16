@@ -4,6 +4,20 @@
  * `note` explains a photo that isn't exactly the type drawn (e.g. a comb jelly).
  */
 window.PLANKTON_PHOTOS = {
+  "diatomCentric": [
+    {
+      "src": "images/phytoplankton/diatoms/coscinodiscus-radiatus.jpg",
+      "author": "Geographer",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coscinodiscus_radiatus.jpg"
+    },
+    {
+      "src": "images/phytoplankton/diatoms/coscinodiscus-excentricus.jpg",
+      "author": "Kristian Peters",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Coscinodiscus_excentricus.jpeg"
+    }
+  ],
   "diatomPennate": [
     {
       "src": "images/phytoplankton/diatoms/back-to-the-basics.jpg",
@@ -63,6 +77,29 @@ window.PLANKTON_PHOTOS = {
       "licence": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Blue_Tears_in_the_Matsu_Islands.jpg",
       "note": "Some of their relatives make the sea glow at night"
+    }
+  ],
+  "coccolithophore": [
+    {
+      "src": "images/phytoplankton/coccolithophores/emiliania-huxleyi.jpg",
+      "author": "Alison R. Taylor (University of North Carolina Wilmington Microscopy Facility)",
+      "licence": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Emiliania_huxleyi_coccolithophore_(PLoS).png",
+      "note": "Seen with an electron microscope, which zooms in much further than a normal one"
+    },
+    {
+      "src": "images/phytoplankton/coccolithophores/gephyrocapsa-oceanica.jpg",
+      "author": "NEON_ja",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Gephyrocapsa_oceanica.jpg",
+      "note": "Seen with an electron microscope. Its plates are made of chalk."
+    },
+    {
+      "src": "images/phytoplankton/coccolithophores/calcidiscus-leptoporus.jpg",
+      "author": "Nance Pomerene",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:9Calcidiscus_leptoporus,_diploid,_SEM,_showing_coccoliths.tif",
+      "note": "Seen with an electron microscope"
     }
   ],
   "copepod": [
@@ -277,27 +314,34 @@ window.PLANKTON_PHOTOS = {
       "source": "https://commons.wikimedia.org/wiki/File:3D_projection_of_a_Patiria_miniata_bipinnaria.jpg"
     }
   ],
+  "urchinLarva": [
+    {
+      "src": "images/larvae/starfish-urchin/psammechinus-miliaris-pluteus.jpg",
+      "author": "Otto Larink",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Psammechinus_miliaris_(Gmelin,_1778),_early_pluteus_ventral_view,_length_500_mu_Helgoland_5.JPEG"
+    },
+    {
+      "src": "images/larvae/starfish-urchin/echinocardium-cordatum-pluteus.jpg",
+      "author": "Otto Larink",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinocardium_cordatum_(Pennant,_1777)_early_pluteus_width_ca.JPEG",
+      "note": "The baby of a heart urchin"
+    },
+    {
+      "src": "images/larvae/starfish-urchin/echinopluteus-larva.jpg",
+      "author": "Bruno C. Vellutini",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinopluteus_larva.jpg",
+      "note": "The baby of a sea biscuit, a flat cousin of sea urchins"
+    }
+  ],
   "nauplius": [
     {
       "src": "images/larvae/copepod-nauplius/copepod-nauplius-8740855417.jpg",
       "author": "NOAA Great Lakes Environmental Research Laboratory",
       "licence": "CC BY-SA 2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Copepod_Nauplius_(8740855417).jpg"
-    }
-  ],
-  "plasticFragment": [
-    {
-      "src": "images/not-plankton/microplastics/microplastics-in-sediments.jpg",
-      "author": "Martin Wagner et al.",
-      "licence": "CC BY 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Microplastics_in_sediments.jpg"
-    },
-    {
-      "src": "images/not-plankton/microplastics/nurdles-dispertion-2.jpg",
-      "author": "Gabriele85",
-      "licence": "CC0",
-      "source": "https://commons.wikimedia.org/wiki/File:Nurdles_dispertion_2.jpg",
-      "note": "Plastic pellets on a beach"
     }
   ],
   "bristleWormLarva": [
@@ -321,6 +365,216 @@ window.PLANKTON_PHOTOS = {
       "licence": "CC BY 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Neuronal-connectome-of-a-sensory-motor-circuit-for-visual-navigation-elife02730v007.ogv",
       "note": "Larvae swimming. They turn to swim towards the light."
+    }
+  ],
+  "plasticFragment": [
+    {
+      "src": "images/not-plankton/microplastics/microplastics-in-sediments.jpg",
+      "author": "Martin Wagner et al.",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Microplastics_in_sediments.jpg"
+    },
+    {
+      "src": "images/not-plankton/microplastics/nurdles-dispertion-2.jpg",
+      "author": "Gabriele85",
+      "licence": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nurdles_dispertion_2.jpg",
+      "note": "Plastic pellets on a beach"
+    }
+  ],
+  "plasticFibre": [
+    {
+      "src": "images/not-plankton/microplastics/washing-machine-microfibres.jpg",
+      "author": "U. Pirc, M. Vidmar, A. Mozer and A. Kržan",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Microfibre_Pollair_microplastique_filtre_machine_a_laver.webp",
+      "note": "Plastic fibres from a fleece blanket, washed out in a washing machine"
+    },
+    {
+      "src": "images/not-plankton/microplastics/cigarette-filter-fibre.jpg",
+      "author": "Thérèse Nitschke et al.",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fibre_butt_cigarette_Y_m%C3%A9got_Nitschke_T_et_al_2023.png",
+      "note": "A plastic fibre from a cigarette filter"
+    }
+  ],
+  "sandGrain": [
+    {
+      "src": "images/not-plankton/sand-detritus/sand-grains-building-sand.jpg",
+      "author": "Alexander Klepnev",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%81%D1%87%D0%B8%D0%BD%D0%BA%D0%B8-1._%D0%96%D0%B5%D0%BB%D1%82%D1%8B%D0%B9_%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%81%D0%BE%D0%BA.jpg"
+    },
+    {
+      "src": "images/not-plankton/sand-detritus/sand-gold-coast.jpg",
+      "author": "PeterKopias",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sand_Australia_Gold_Coast.jpg",
+      "note": "Sand from a beach in Australia"
+    },
+    {
+      "src": "images/not-plankton/sand-detritus/sand-under-electron-microscope.jpg",
+      "author": "NASA",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Sand_under_electron_microscope.jpg",
+      "note": "Seen with an electron microscope"
+    }
+  ],
+  "bubble": [
+    {
+      "src": "images/not-plankton/bubbles/air-bubbles-micrograph.jpg",
+      "author": "Aleph R",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Micrograph_of_air_bubbles_suspended_within_a_sample_of_human_saliva.jpg",
+      "note": "Lots of air bubbles under a microscope"
+    },
+    {
+      "src": "images/not-plankton/bubbles/air-bubble-in-the-water.jpg",
+      "author": "Moiseenko_E_T",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Air_bubble_in_the_water.jpg"
+    }
+  ],
+  "detritus": [
+    {
+      "src": "images/not-plankton/sand-detritus/marine-snow.jpg",
+      "author": "NOAA National Ocean Service",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Marine_snow.jpg",
+      "note": "Marine snow falling through the deep sea"
+    },
+    {
+      "src": "images/not-plankton/sand-detritus/marine-snow-splash.jpg",
+      "author": "NOAA National Ocean Service",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Marinesnow-splash.jpg",
+      "note": "Marine snow falling through the deep sea"
+    }
+  ],
+  "crab": [
+    {
+      "src": "images/adults/shore-crab.jpg",
+      "author": "Lycaon",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_white_background.jpg",
+      "note": "A shore crab, common on British beaches"
+    },
+    {
+      "src": "images/adults/shore-crab-underwater.jpg",
+      "author": "Lars Behnke",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_(Strandkrabbe,_shore_crab)_(28179285974).jpg"
+    },
+    {
+      "src": "images/adults/shore-crab-with-eggs.jpg",
+      "author": "Josh Boe",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Carcinus_maenas_265985941.jpg",
+      "note": "A mother crab carrying her eggs. Each egg hatches into a zoea larva."
+    }
+  ],
+  "fish": [
+    {
+      "src": "images/adults/atlantic-herring.jpg",
+      "author": "Unknown author",
+      "licence": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Atlantic_herring.jpg"
+    }
+  ],
+  "starfish": [
+    {
+      "src": "images/adults/aquarium-de-la-rochelle---asteria-rubens-001.jpg",
+      "author": "William Scot",
+      "licence": "CC BY-SA 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Aquarium_de_La_Rochelle_-_Asteria_rubens_001.jpg",
+      "note": "A common starfish"
+    }
+  ],
+  "urchin": [
+    {
+      "src": "images/adults/sea-urchin-koster.jpg",
+      "author": "Bengt Littorin",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Koster.jpg"
+    },
+    {
+      "src": "images/adults/sea-urchin-loch-fyne.jpg",
+      "author": "gordon.milligan from Dundee, Scotland",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Echinus_esculentus_Loch_Fyne.jpg",
+      "note": "In a Scottish sea loch"
+    },
+    {
+      "src": "images/adults/common-sea-urchin-echinus-esculentus-wick-of-aith-fetlar---geograph.org.uk---619.jpg",
+      "author": "Mike Pennington",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_Sea_Urchin_(Echinus_esculentus),_Wick_of_Aith,_Fetlar_-_geograph.org.uk_-_6193846.jpg",
+      "note": "On a rock in Shetland"
+    }
+  ],
+  "bristleWorm": [
+    {
+      "src": "images/adults/platynereis-adult.jpg",
+      "author": "Martin Gühmann",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiAtoke.tif",
+      "note": "A grown-up Platynereis worm. Can you see its bristles?"
+    },
+    {
+      "src": "images/adults/platynereis-adult-male-swimming.jpg",
+      "author": "Martin Gühmann",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:PlatynereisDumeriliiMaleEpitoke.tif",
+      "note": "A grown-up male, ready to swim up and find a mate"
+    }
+  ],
+  "copepodAdult": [
+    {
+      "src": "images/zooplankton/copepods/aerjalgne-copepoda.jpg",
+      "author": "Janek Lass",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerjalgne_(Copepoda).jpg"
+    },
+    {
+      "src": "images/zooplankton/copepods/aerjalgne.jpg",
+      "author": "Janek Lass",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerjalgne.jpg"
+    },
+    {
+      "src": "images/zooplankton/copepods/noaa-copepod-fish3250.jpg",
+      "author": "Matt Wilson/Jay Clark, NOAA Fisheries",
+      "licence": "Public domain (NOAA Photo Library)",
+      "source": "https://noaa.gov/media/79068"
+    },
+    {
+      "src": "images/zooplankton/copepods/noaa-copepod-fish3258.jpg",
+      "author": "Matt Wilson/Jay Clark, NOAA Fisheries",
+      "licence": "Public domain (NOAA Photo Library)",
+      "source": "https://noaa.gov/media/79827"
+    }
+  ],
+  "puffin": [
+    {
+      "src": "images/adults/20260614-puffin.jpg",
+      "author": "DepthsInspired",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:20260614_Puffin.jpg"
+    }
+  ],
+  "seal": [
+    {
+      "src": "images/adults/harbour-seal-close-up.jpg",
+      "author": "Christian David",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Close-up_portrait_of_a_harbor_seal,_Children%27s_Pool_Beach,_San_Diego,_California.jpg",
+      "note": "A harbour seal, also called a common seal"
+    },
+    {
+      "src": "images/adults/harbour-seal-on-rocks.jpg",
+      "author": "Christian David",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Harbor_seal_hauled_out_on_the_rocks,_Children%27s_Pool_Beach,_San_Diego,_California.jpg"
     }
   ]
 };
